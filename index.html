@@ -836,6 +836,24 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
 .intro-u path{fill:none;stroke:#6fe0a6;stroke-width:3;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:drawU .9s ease 1.5s forwards}
 @keyframes drawU{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.intro-t span,.intro-u path{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ===== animatie carduri membri (la intrarea in sectiune) ===== */
+.sec.play #mbg>.pc{animation:up .75s var(--ease) both}
+.sec.play #mbg>.pc:nth-child(1){animation-delay:175ms}
+.sec.play #mbg>.pc:nth-child(2){animation-delay:230ms}
+.sec.play #mbg>.pc:nth-child(3){animation-delay:285ms}
+.sec.play #mbg>.pc:nth-child(4){animation-delay:340ms}
+.sec.play #mbg>.pc:nth-child(5){animation-delay:395ms}
+.sec.play #mbg>.pc:nth-child(6){animation-delay:450ms}
+.sec.play #mbg>.pc:nth-child(7){animation-delay:505ms}
+.sec.play #mbg>.pc:nth-child(8){animation-delay:560ms}
+.sec.play #mbg>.pc:nth-child(9){animation-delay:615ms}
+.sec.play #mbg>.pc:nth-child(10){animation-delay:670ms}
+.sec.play #mbg>.pc:nth-child(11){animation-delay:725ms}
+.sec.play #mbg>.pc:nth-child(12){animation-delay:780ms}
+.sec.play #mbg>.pc:nth-child(13){animation-delay:835ms}
+.sec.play #mbg>.pc:nth-child(14){animation-delay:890ms}
+.sec.play #mbg>.pc:nth-child(15){animation-delay:945ms}
+.sec.play #mbg>.pc:nth-child(16){animation-delay:1000ms}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
