@@ -859,6 +859,9 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
 #t-members .pc{background:linear-gradient(150deg,#163a2b,#0f281f 48%,#0c2119);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ===== numar membri intr-un cadran ===== */
 #mbS{display:inline-block;margin:12px 0 0!important;padding:12px 20px;border-radius:16px;font-size:17px;font-weight:600;color:var(--tx);background:linear-gradient(150deg,#163a2b,#0f281f 48%,#0c2119);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* ===== footer jos, la mijloc; logo in coltul dreapta sus ===== */
+.ft{position:fixed;left:0;right:0;bottom:12px;margin:0;z-index:4;pointer-events:none}
+.hdr-logo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);right:4px;margin:0;z-index:4;pointer-events:none}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -942,8 +945,6 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
       <div class="pcr"><input id="mbq" placeholder="Caută membru…" autocomplete="off"></div>
     </div>
     <div class="pg" id="mbg"></div>
-  </section>
-
   <button class="bell ib" id="ibBtn" type="button" aria-label="Cum adaugi un membru nou" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg></button>
   <div class="fpop ipop" id="ibPop" role="dialog" aria-label="Adăugarea unui membru nou în panel" hidden>
     <div class="ih">Adăugarea unui membru nou în panel</div>
@@ -955,6 +956,8 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
       <li><span class="sn">4</span><div><b class="gt">Salvarea</b><span>Apasă <em>Save</em>. Membrul apare automat în lista de membri.</span></div></li>
     </ol>
   </div>
+  </section>
+
 
   <section class="sec" id="t-dash" hidden>
     <div class="phd">
