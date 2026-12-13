@@ -696,6 +696,8 @@ html:not(.is-owner) .own{display:none!important}
 .ddi.on{background:rgba(52,179,116,.18);color:#fff;font-weight:600}.ddi.on svg{opacity:1}
 /* buton data + calendar */
 .dpw{position:relative}
+.pfdate{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:12px;color:var(--mut)}
+.dpb:disabled{opacity:.8;cursor:default}
 .dpb{display:inline-flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .dpb:hover{transform:none;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.24)}
 .dpb svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--ac2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -901,7 +903,7 @@ html.locked .npop{display:none}
     <button class="mx" id="pfX" type="button" aria-label="Închide">✕</button>
     <div class="mh s-i" id="pfH"><div class="pav" id="pfAv"><span class="lt"></span><i class="dot"></i></div><div class="mhi"><h3 id="pfT"></h3><span class="stt" id="pfSt"></span></div><div class="hlg memb" aria-hidden="true"></div></div>
     <div class="pfs" id="pfS"></div>
-    <label>Data intrării în staff<input type="date" id="pfD"></label>
+    <div class="pfdate"><span>Data intrării în staff</span><div class="dpw" id="pfDW"><input id="pfD" type="hidden"><button type="button" class="dpb" id="pfDBtn" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span id="pfDTxt">Alege data</span></button><div class="fpop cal" id="pfDCal" role="dialog" aria-label="Alege data intrării" hidden></div></div></div>
     <p class="hint" id="pfAge"></p>
     <div class="stl"><div class="slab">Status helper</div><div class="seg" id="pfSeg"><span class="si"></span><button type="button" data-s="auto" class="on">Automat</button><button type="button" data-s="act">Activ</button><button type="button" data-s="ina">Inactiv</button></div><p class="hint" id="pfStH"></p></div>
     <label>Notă internă<textarea id="pfNote" rows="5" maxlength="1000"></textarea></label>
@@ -1051,7 +1053,7 @@ function openProf(u){
   $("pfSt").className="stt "+(ac?"act":"ina");$("pfSt").textContent=ac?"Activ":"Inactiv";
   $("pfS").innerHTML=[["ID",r.id],["Ban Perm",r.bp],["Ban Temp",r.bt],["Avertismente",r.av],["Total",tot(r)]].map(function(x){return '<span><b>'+esc(x[1])+'</b>'+x[0]+'</span>'}).join("");
   $("pfD").value=okDate(r.joined)?r.joined:"";$("pfNote").value=r.note||"";
-  $("pfD").disabled=!a;$("pfNote").readOnly=!a;$("pfSave").hidden=!a;
+  pfDSync();$("pfDBtn").disabled=!a;$("pfNote").readOnly=!a;$("pfSave").hidden=!a;
   $("pfNote").placeholder=a?"Scrie o notă internă despre helper…":"Nicio notă.";
   $("pfAge").textContent=age(r.joined)||(a?"":"Data intrării nu este completată.");
   $("pfSeg").parentNode.hidden=!a;pfS=r.st==="act"||r.st==="ina"?r.st:"auto";$("prof").hidden=false;setPfS(pfS)}
@@ -1061,8 +1063,8 @@ function pfPrev(){var r=find(pfU);if(!r)return;var au=tot(r)>=ACT_MIN,a=pfS==="a
   $("pfStH").textContent=pfS==="auto"?"Automat: "+tot(r)+" din "+ACT_MIN+" sancțiuni necesare → "+(au?"activ":"inactiv")+".":"Status setat manual — nu mai depinde de numărul de sancțiuni."}
 function setPfS(v){pfS=v;document.querySelectorAll("#pfSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.s===v)});placeSeg($("pfSeg"));pfPrev()}
 $("pfSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&isAdm())setPfS(b.dataset.s)});
-function closeProf(){$("prof").hidden=true;pfU=null}
-$("pfD").onchange=function(){$("pfAge").textContent=age($("pfD").value)};
+function pfDSync(){var v=$("pfD").value;$("pfDTxt").textContent=okDate(v)?fmtD(v):"Alege data";$("pfDBtn").classList.toggle("empty",!okDate(v))}
+function closeProf(){if(typeof calClose==="function")calClose();$("prof").hidden=true;pfU=null}
 $("pfSave").onclick=function(){
   if(!isAdm()||!pfU)return;var r=find(pfU);if(!r)return;
   var d=$("pfD").value,oJ=r.joined||"",oN=r.note||"";r.joined=okDate(d)?d:"";r.note=$("pfNote").value.trim().slice(0,1000);
@@ -1196,8 +1198,9 @@ var calY=0,calM=0,calV="d";
 var CLF='<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',CRT='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 function p2(n){return("0"+n).slice(-2)}
 function isoYMD(y,m,d){return y+"-"+p2(m+1)+"-"+p2(d)}
+var calId="jd";
 function calRender(){
-  var c=$("jdCal"),td=today(),sel=$("jd").value,ty=+td.slice(0,4),tm=+td.slice(5,7)-1,h,b;
+  var c=$(calId+"Cal"),td=today(),sel=$(calId).value,ty=+td.slice(0,4),tm=+td.slice(5,7)-1,h,b;
   if(calV==="m"){
     h='<div class="cal-h"><button type="button" class="cn" data-a="py" aria-label="Anul precedent">'+CLF+'</button><button type="button" class="ct" data-a="back">'+calY+'</button><button type="button" class="cn" data-a="ny" aria-label="Anul următor"'+(calY>=ty?" disabled":"")+'>'+CRT+'</button></div>';
     b='<div class="cal-g mo">'+MS.map(function(n,m){var fut=calY>ty||(calY===ty&&m>tm),on=okDate(sel)&&+sel.slice(0,4)===calY&&+sel.slice(5,7)-1===m;
@@ -1212,12 +1215,13 @@ function calRender(){
     b+='</div>';
   }
   c.innerHTML=h+b+'<div class="cal-f"><button type="button" data-a="today">Azi</button><span>'+(okDate(sel)?fmtD(sel):"")+'</span></div>'}
-function calOpen(){var v=$("jd").value,ref=okDate(v)?v:today();calY=+ref.slice(0,4);calM=+ref.slice(5,7)-1;calV="d";calRender();
-  $("jdCal").hidden=false;$("jdBtn").setAttribute("aria-expanded","true");placePop($("jdCal"))}
-function calClose(){$("jdCal").hidden=true;$("jdBtn").setAttribute("aria-expanded","false")}
-function calPick(v){$("jd").value=v;jdSync();calClose();$("jdBtn").focus()}
-$("jdBtn").onclick=function(){$("jdCal").hidden?calOpen():calClose()};
-$("jdCal").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var a=b.dataset.a;
+function calOpen(id){calClose();calId=id;var v=$(id).value,ref=okDate(v)?v:today();calY=+ref.slice(0,4);calM=+ref.slice(5,7)-1;calV="d";calRender();
+  $(id+"Cal").hidden=false;$(id+"Btn").setAttribute("aria-expanded","true");placePop($(id+"Cal"))}
+function calClose(){$(calId+"Cal").hidden=true;$(calId+"Btn").setAttribute("aria-expanded","false")}
+function calPick(v){$(calId).value=v;if(calId==="jd")jdSync();else{pfDSync();$("pfAge").textContent=age(v)}calClose();$(calId+"Btn").focus()}
+["jd","pfD"].forEach(function(id){
+$(id+"Btn").onclick=function(){$(id+"Cal").hidden?calOpen(id):calClose()};
+$(id+"Cal").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var a=b.dataset.a;
   if(a==="pd")return calPick(b.dataset.v);
   if(a==="today")return calPick(today());
   if(a==="pv"){calM--;if(calM<0){calM=11;calY--}}
@@ -1228,11 +1232,12 @@ $("jdCal").addEventListener("click",function(e){var b=e.target.closest("button[d
   else if(a==="ny")calY++;
   else if(a==="pm"){calM=+b.dataset.m;calV="d"}
   calRender()});
+});
 document.addEventListener("mousedown",function(e){
-  if(!$("jdCal").hidden&&!e.target.closest("#jdW"))calClose();
+  if(!$(calId+"Cal").hidden&&!e.target.closest("#"+calId+"W"))calClose();
   if(!$("lcMenu").hidden&&!e.target.closest("#lcDd"))ddClose()});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
-  if(!$("jdCal").hidden){e.preventDefault();e.stopPropagation();calClose();$("jdBtn").focus()}
+  if(!$(calId+"Cal").hidden){e.preventDefault();e.stopPropagation();calClose();$(calId+"Btn").focus()}
   else if(!$("lcMenu").hidden){e.preventDefault();e.stopPropagation();ddClose();$("lcBtn").focus()}},true);
 
 /* ===== notificari: conectari in panou ===== */
