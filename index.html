@@ -619,6 +619,29 @@ html:not(.is-owner) .own{display:none!important}
 .hf svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .hf em{margin-left:auto;font-style:normal;font-weight:600;color:var(--ac2);white-space:nowrap}
 .hf .nod{font-style:italic;opacity:.8}
+
+/* ===== Adaugare helper · fereastra compacta (v6) ===== */
+.addopen{padding:10px 18px;font-weight:700;border-radius:14px;white-space:nowrap}
+#addm{align-items:flex-start}
+#addm .mbox.addc{max-width:480px;margin:auto!important;padding:24px 24px 22px;border-radius:26px;gap:14px}
+#addm .addh{margin-bottom:0;gap:14px;padding-right:34px}
+#addm .addt h3{font-size:20px!important}
+#addm .addt p{margin:2px 0 0;font-size:12.5px}
+#addm .pav{width:46px;height:46px;font-size:19px}
+#addm .pav::before{inset:-4px;padding:2px}
+#addm .pav .dot{width:13px;height:13px;border-width:2px}
+#addm .addc .fm,#addm .fm{gap:14px}
+#addm .fm input{padding:11px 13px;font-size:14.5px}
+#addm .addgo{margin-top:2px;padding:13px;font-size:15px}
+.dtw{display:grid;gap:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{padding:6px 12px;font-size:12.5px;font-weight:600;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--mut);box-shadow:none}
+.chips button:hover{transform:none;color:var(--tx);background:rgba(255,255,255,.11);box-shadow:none}
+.chips button.on,.chips button.on:hover{color:#fff;background:rgba(52,179,116,.26);border-color:rgba(111,224,166,.55)}
+.dtr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dtr input{width:auto!important;flex:none;color-scheme:dark}
+.dtr .hint{flex:1;min-width:140px}
+@media (max-width:560px){.addopen{width:100%}#addm .mbox.addc{padding:20px 16px}}
 </style>
 <script>document.documentElement.classList.add("locked")</script>
 </head>
@@ -702,31 +725,6 @@ html:not(.is-owner) .own{display:none!important}
   </section>
 
   <section class="sec" id="t-dash" hidden>
-    <div class="card addc">
-      <div class="addh s-i" id="addh">
-        <div class="pav" id="prP"><span class="lt" id="prAv">+</span><i class="dot"></i></div>
-        <div class="addt"><h3>Adaugă helper</h3><p>Completează datele — profilul apare imediat mai jos.</p></div>
-        <span class="stt ina" id="prSt">Inactiv</span>
-      </div>
-      <div class="fm">
-        <div class="g2">
-          <label>Nume helper<input id="n" placeholder="ex: Andrei" maxlength="40" autocomplete="off"></label>
-          <label>ID<input id="i" type="number" min="0" placeholder="ID"></label>
-        </div>
-        <label>Data intrării în staff<input id="jd" type="date"></label>
-        <div class="slab">Istoric sancțiuni</div>
-        <div class="row3">
-          <label><span class="dl" style="--c:#ff8f8f">Ban Perm</span><input id="bp" type="number" min="0" value="0"></label>
-          <label><span class="dl" style="--c:#ffd23f">Ban Temp</span><input id="bt" type="number" min="0" value="0"></label>
-          <label><span class="dl" style="--c:#7bbcff">Avertismente</span><input id="av" type="number" min="0" value="0"></label>
-        </div>
-        <div class="slab">Status</div>
-        <div class="seg" id="addSeg"><span class="si"></span><button type="button" data-s="auto" class="on">Automat</button><button type="button" data-s="act">Activ</button><button type="button" data-s="ina">Inactiv</button></div>
-        <p class="hint" id="addStH"></p>
-        <button class="p addgo" id="addBtn" type="button">+ Adaugă helper</button>
-      </div>
-    </div>
-
     <div class="phd">
       <div class="pht"><h3>Profiluri helperi</h3><p id="phS"></p><p class="hint" id="phH"></p></div>
       <div class="pcr">
@@ -734,6 +732,7 @@ html:not(.is-owner) .own{display:none!important}
         <div class="seg" id="seg"><span class="si"></span>
           <button type="button" data-f="all" class="on">Toți <i id="c_all">0</i></button><button type="button" data-f="act">Activi <i id="c_act">0</i></button><button type="button" data-f="ina">Inactivi <i id="c_ina">0</i></button>
         </div>
+        <button class="p addopen adm" id="addOpen" type="button">+ Adaugă helper</button>
       </div>
     </div>
     <div class="pg" id="pg"></div>
@@ -743,6 +742,40 @@ html:not(.is-owner) .own{display:none!important}
       <input type="file" id="file" accept=".json" hidden></div></div>
   </section>
   <div class="ft">FPlayT Arena · Panou staff</div>
+</div>
+
+<div class="mod" id="addm" hidden role="dialog" aria-modal="true" aria-labelledby="addT">
+  <div class="mbox addc">
+    <button class="mx" id="addX" type="button" aria-label="Închide">✕</button>
+    <div class="addh s-i" id="addh">
+      <div class="pav" id="prP"><span class="lt" id="prAv">+</span><i class="dot"></i></div>
+      <div class="addt"><h3 id="addT">Adaugă helper</h3><p>Profilul apare imediat în listă.</p></div>
+      <span class="stt ina" id="prSt">Inactiv</span>
+    </div>
+    <div class="fm">
+      <div class="g2">
+        <label>Nume helper<input id="n" placeholder="ex: Andrei" maxlength="40" autocomplete="off"></label>
+        <label>ID<input id="i" type="number" min="0" placeholder="ID"></label>
+      </div>
+      <div class="dtw">
+        <div class="slab">Intrat în staff</div>
+        <div class="chips" id="jdChips">
+          <button type="button" data-d="0">Azi</button><button type="button" data-d="1">Ieri</button><button type="button" data-d="7">Acum 1 săpt.</button><button type="button" data-d="30">Acum 1 lună</button><button type="button" data-d="90">Acum 3 luni</button>
+        </div>
+        <div class="dtr"><input id="jd" type="date" aria-label="Data intrării în staff"><span class="hint" id="jdH"></span></div>
+      </div>
+      <div class="slab">Istoric sancțiuni</div>
+      <div class="row3">
+        <label><span class="dl" style="--c:#ff8f8f">Ban Perm</span><input id="bp" type="number" min="0" value="0"></label>
+        <label><span class="dl" style="--c:#ffd23f">Ban Temp</span><input id="bt" type="number" min="0" value="0"></label>
+        <label><span class="dl" style="--c:#7bbcff">Avertismente</span><input id="av" type="number" min="0" value="0"></label>
+      </div>
+      <div class="slab">Status</div>
+      <div class="seg" id="addSeg"><span class="si"></span><button type="button" data-s="auto" class="on">Automat</button><button type="button" data-s="act">Activ</button><button type="button" data-s="ina">Inactiv</button></div>
+      <p class="hint" id="addStH"></p>
+      <button class="p addgo" id="addBtn" type="button">+ Adaugă helper</button>
+    </div>
+  </div>
 </div>
 
 <div class="mod" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="pfT">
@@ -1017,6 +1050,22 @@ function addPrev(){
   if(l!==prL){prL=l;var e=$("prAv");e.textContent=l;e.classList.remove("pp");void e.offsetWidth;e.classList.add("pp")}}
 ["n","bp","bt","av"].forEach(function(k){$(k).addEventListener("input",addPrev)});
 $("jd").value=today();addPrev();
+
+/* fereastra de adaugare helper */
+function isoD(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dAgo(n){var d=new Date();d.setDate(d.getDate()-n);return isoD(d)}
+function jdSync(){var v=$("jd").value;
+  document.querySelectorAll("#jdChips button").forEach(function(b){b.classList.toggle("on",v===dAgo(+b.dataset.d))});
+  $("jdH").textContent=okDate(v)?age(v):"Dacă lași gol, se ia data de azi."}
+$("jdChips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$("jd").value=dAgo(+b.dataset.d);jdSync()});
+$("jd").addEventListener("input",jdSync);$("jd").addEventListener("change",jdSync);
+function openAdd(){if(!isAdm())return;$("addm").hidden=false;jdSync();addPrev();placeSeg($("addSeg"));setTimeout(function(){$("n").focus()},120)}
+function closeAdd(){$("addm").hidden=true}
+$("addOpen").onclick=openAdd;$("addX").onclick=closeAdd;
+$("addm").addEventListener("mousedown",function(e){if(e.target===this)closeAdd()});
+["n","i"].forEach(function(k){$(k).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("addm").hidden&&$("cm").hidden)closeAdd()});
+jdSync();
 $("addBtn").onclick=function(){
   if(!isAdm())return;var n=$("n").value.trim();
   if(!n){var f=$("n");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");f.focus();toast("Introdu numele helperului.",true);return}
@@ -1025,6 +1074,7 @@ $("addBtn").onclick=function(){
   logAct("Helperi","Helper adăugat",nh.name+" (ID "+nh.id+") · intrat "+fmtD(jd)+(nh.st?" · status manual: "+SL[nh.st]:"")+" · Ban Perm "+nh.bp+", Ban Temp "+nh.bt+", Avertismente "+nh.av);
   ["n","i"].forEach(function(k){$(k).value=""});["bp","bt","av"].forEach(function(k){$(k).value=0});$("jd").value=today();adS="auto";$("addSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.s==="auto")});placeSeg($("addSeg"));addPrev();
   pgQ="";$("pgq").value="";setSeg("all");pgFresh=nh.u;save();render();
+  closeAdd();
   toast(nh.name+" a fost adăugat în listă.");
   setTimeout(function(){var c=$("pg").querySelector(".fresh");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})},150);
   setTimeout(function(){pgFresh=null},3500)};
