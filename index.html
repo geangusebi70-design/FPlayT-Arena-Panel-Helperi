@@ -857,6 +857,8 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
 /* ===== cadrane solide verzi (ca la profilele helperilor) pe Prezentare, Helperi, Loguri ===== */
 #t-home .st,#t-home .card,#t-helpers .st,#t-helpers .card,#t-helpers .tw,#t-logs .tw{background:linear-gradient(150deg,#163a2b,#0f281f 48%,#0c2119);-webkit-backdrop-filter:none;backdrop-filter:none}
 #t-members .pc{background:linear-gradient(150deg,#163a2b,#0f281f 48%,#0c2119);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ===== numar membri intr-un cadran ===== */
+#mbS{display:inline-block;margin:12px 0 0!important;padding:12px 20px;border-radius:16px;font-size:17px;font-weight:600;color:var(--tx);background:linear-gradient(150deg,#163a2b,#0f281f 48%,#0c2119);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -936,7 +938,7 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
 
   <section class="sec" id="t-members" hidden>
     <div class="phd">
-      <div class="pht"><h3>Membri</h3><p id="mbS"></p><p class="hint">Accesul membrilor este administrat în Firebase.</p></div>
+      <div class="pht"><h3>Membri</h3><p id="mbS"></p></div>
       <div class="pcr"><input id="mbq" placeholder="Caută membru…" autocomplete="off"></div>
     </div>
     <div class="pg" id="mbg"></div>
@@ -1095,6 +1097,8 @@ function dispName(email){
 function go(t){
   if(t==="dash"&&!isAdm())t="home";
   tab=t;
+  var TT={home:"Prezentare helperi",helpers:"Helperi",logs:"Loguri",members:"Membrii"};
+  var h1=document.querySelector(".top h1");if(h1&&h1.firstChild)h1.firstChild.nodeValue=(TT[t]||"Evidență Helperi")+" ";
   document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t)});
   $("dashb").classList.toggle("on",t==="dash");
   document.querySelectorAll(".sec").forEach(function(x){x.hidden=x.id!=="t-"+t});
@@ -1423,7 +1427,7 @@ function renderMembers(){
   var members=DB.accounts.filter(function(member){
     return member.dn.toLowerCase().includes(query);
   });
-  $("mbS").textContent=DB.accounts.length+" membri";
+  $("mbS").textContent=DB.accounts.length+" membri.";
   $("mbg").innerHTML=members.map(function(member){
     return '<article class="card pc"><div class="ph1"><div class="pi"><b class="pn">'+esc(member.dn)+
       '</b><div class="pmeta"><span class="urank">'+esc(member.r)+'</span></div></div></div></article>';
