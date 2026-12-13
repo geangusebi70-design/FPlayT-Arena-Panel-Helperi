@@ -508,6 +508,10 @@ html.locked .toast{display:none}
  opacity:0;transform:translateY(46px) scale(.82) rotateX(14deg);transition:transform .7s var(--spring),opacity .35s var(--ease)}
 .cmbox[data-tone="warn"]{--c:255,205,60;--c2:200,140,16}
 .cmbox[data-tone="info"]{--c:79,209,142;--c2:22,130,84}
+/* deconectare: roșu, cu „Nu” verde */
+.cmbox[data-tone].lo{--c:255,90,100;--c2:190,40,64}
+.cmbox.lo .cmb .cmno{color:#fff;border-color:rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(79,209,142,.95),rgba(22,130,84,.8))}
+.cmbox.lo .cmb .cmno:hover{filter:brightness(1.1)}
 .cmbox::before{content:"";position:absolute;left:50%;top:-70px;width:300px;height:190px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(var(--c),.32),transparent);z-index:-1;pointer-events:none;animation:cmBreath 3.6s ease-in-out infinite}
 .cmod.on .cmbox{opacity:1;transform:none}
 .cmic{position:relative;width:78px;height:78px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c));
@@ -1108,7 +1112,7 @@ function toast(m,err){var t=$("toast");t.textContent=m;t.className="toast on"+(e
 var CMI={danger:'<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg>',warn:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>',info:'<svg viewBox="0 0 24 24"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/></svg>'};
 var cmCb=null,cmTm=null,cmPrev=null;
 function askC(o,cb){var m=$("cm");clearTimeout(cmTm);cmCb=cb;cmPrev=document.activeElement;var t=CMI[o.tone]?o.tone:"warn";
-  $("cmBox").setAttribute("data-tone",t);$("cmIc").innerHTML=CMI[t];$("cmT").textContent=o.title||"Ești sigur?";$("cmM").textContent=o.msg||"";
+  $("cmBox").setAttribute("data-tone",t);$("cmIc").innerHTML=CMI[t];$("cmBox").classList.toggle("lo",!!o.logout);$("cmT").textContent=o.title||"Ești sigur?";$("cmM").textContent=o.msg||"";
   $("cmNo").textContent=o.cancel||"Anulează";$("cmOk").textContent=o.ok||"Confirmă";
   m.hidden=false;void m.offsetWidth;m.classList.add("on");
   setTimeout(function(){(t==="danger"?$("cmNo"):$("cmOk")).focus()},80)}
@@ -1479,8 +1483,9 @@ $("logout").onclick = () => {
     tone: "info",
     title: "Te deconectezi?",
     msg: "Vei ieși din panou și va trebui să te autentifici din nou pentru a continua.",
-    ok: "Da, deconectează-mă",
-    cancel: "Rămân conectat"
+    ok: "Da",
+    cancel: "Nu",
+    logout: true
   }, async () => {
     try { await logSessionEnd(); } catch {}
     try { await api.signOut(auth); }
