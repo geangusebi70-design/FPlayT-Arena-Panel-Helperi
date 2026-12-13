@@ -824,7 +824,7 @@ html.boot #login{display:none}
 html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(111,224,166,.2);border-top-color:#6fe0a6;animation:bootSpin .8s linear infinite;z-index:60;pointer-events:none}
 @keyframes bootSpin{to{transform:rotate(360deg)}}
 /* ===== intro dupa login: FPlayT Arena scris de mana ===== */
-.intro{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bgimg) center/cover no-repeat;transition:opacity .6s ease;overflow:hidden}
+.intro{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:20px;background:#060a08 var(--bgimg) center/cover no-repeat;transition:opacity .6s ease;overflow:hidden}
 .intro::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,10,8,.6),rgba(6,10,8,.88))}
 .intro.out{opacity:0;pointer-events:none}
 .intro-w{position:relative;text-align:center;max-width:100%}
@@ -1103,7 +1103,7 @@ function render(){stats();topList();table();profs();renderLogs();renderMembers()
 
 window.onAuth=function(s){
   ME=s;document.documentElement.classList.toggle("is-admin",isAdm());document.documentElement.classList.toggle("is-owner",isOwner());
-  closeProf();render();playIntro(function(){go("dash")})};
+  closeProf();render();if(window.__freshLogin){window.__freshLogin=false;playIntro(function(){go("dash")})}else{go("dash")}};
 
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.tab)});
 $("dashb").onclick=function(){go("dash")};
@@ -1621,11 +1621,13 @@ async function start() {
     const password = $("lgP").value;
     $("lgP").value = "";
     let step = "Sesiune";
+    window.__freshLogin = true;
     try {
       await api.setPersistence(auth,$("lgR").checked ? api.browserLocalPersistence : api.browserSessionPersistence);
       step = "Authentication";
       await api.signInWithEmailAndPassword(auth,$("lgN").value.trim(),password);
     } catch (cause) {
+      window.__freshLogin = false;
       error.textContent = message(cause, step);
       if (["auth/invalid-credential","auth/wrong-password","auth/invalid-login-credentials"].includes(cause?.code)) logFailedLogin($("lgN").value.trim());
       button.disabled = false;
@@ -1788,11 +1790,10 @@ function playIntro(done){
     t.querySelectorAll("span").forEach(function(s,i){s.style.animation="outL .45s ease "+(i*0.08).toFixed(2)+"s both"});
     if(u){u.style.transition="opacity .4s";u.style.opacity="0"}
   },4000);
-  setTimeout(function(){o.classList.add("out")},5300);
+  setTimeout(function(){done();o.classList.add("out")},5300);
   setTimeout(function(){
     o.hidden=true;o.classList.remove("out");
     if(u){u.style.transition="";u.style.opacity=""}
-    done();
   },5950);
 }
 </script>
