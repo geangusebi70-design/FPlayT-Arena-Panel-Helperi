@@ -871,9 +871,12 @@ html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 /* bara de cautare nu mai isi schimba latimea la focus: nu impinge nimic */
 @media (min-width:561px){.pcr .sbox{width:250px}.pcr .sbox :is(#pgq,#mbq),.pcr .sbox :is(#pgq,#mbq):focus{width:100%}}
-/* ===== bara de scroll: peste fundal, in dreapta, fara sa ocupe loc ===== */
-#sbt{position:fixed;right:3px;top:0;width:6px;height:0;border-radius:99px;background:rgba(111,224,166,.55);box-shadow:0 0 10px rgba(52,179,116,.5);opacity:0;transition:opacity .35s;pointer-events:none;z-index:90}
-#sbt.on{opacity:1}
+/* ===== bara de scroll: peste fundal, in dreapta, interactiva ===== */
+#sbtr{position:fixed;top:0;bottom:0;right:0;width:18px;z-index:90;display:none}
+#sbtr.on{display:block}
+#sbt{position:absolute;top:0;right:4px;width:6px;height:40px;border-radius:99px;background:rgba(111,224,166,.6);box-shadow:0 0 10px rgba(52,179,116,.5);cursor:grab;touch-action:none;transition:width .2s,right .2s,background .2s}
+#sbtr:hover #sbt,#sbt.drag{width:9px;right:3px;background:rgba(111,224,166,.85)}
+#sbt.drag{cursor:grabbing}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -1838,21 +1841,36 @@ function playIntro(done){
   },5950);
 }
 </script>
-<div id="sbt" aria-hidden="true"></div>
+<div id="sbtr"><div id="sbt" role="presentation"></div></div>
 <script>
 (function(){
-  var t=document.getElementById("sbt"),timer;
+  var tr=document.getElementById("sbtr"),t=document.getElementById("sbt"),th=40,drag=null;
   function upd(){
-    var vh=innerHeight,sh=document.documentElement.scrollHeight;
-    if(sh<=vh+2){t.style.height="0px";return}
-    var h=Math.max(40,vh*vh/sh),top=(vh-h)*(scrollY/(sh-vh));
-    t.style.height=h+"px";t.style.transform="translateY("+top+"px)";
+    var vh=innerHeight,sh=document.documentElement.scrollHeight,max=sh-vh;
+    if(max<=2){tr.classList.remove("on");return}
+    tr.classList.add("on");
+    th=Math.max(40,vh*vh/sh);
+    t.style.height=th+"px";
+    t.style.transform="translateY("+((vh-th)*(scrollY/max))+"px)";
   }
-  function show(){
-    upd();t.classList.add("on");clearTimeout(timer);
-    timer=setTimeout(function(){t.classList.remove("on")},900);
-  }
-  addEventListener("scroll",show,{passive:true});
+  t.addEventListener("pointerdown",function(e){
+    var vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+    drag={y:e.clientY,s:scrollY,max:max,range:vh-th};
+    t.setPointerCapture(e.pointerId);t.classList.add("drag");e.preventDefault();
+  });
+  t.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    window.scrollTo({top:drag.s+(e.clientY-drag.y)*drag.max/drag.range,behavior:"instant"});
+  });
+  function end(){drag=null;t.classList.remove("drag")}
+  t.addEventListener("pointerup",end);
+  t.addEventListener("pointercancel",end);
+  tr.addEventListener("pointerdown",function(e){
+    if(e.target===t)return;
+    var vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+    window.scrollTo({top:(e.clientY-th/2)/(vh-th)*max,behavior:"instant"});
+  });
+  addEventListener("scroll",upd,{passive:true});
   addEventListener("resize",upd);
   if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);
   upd();
