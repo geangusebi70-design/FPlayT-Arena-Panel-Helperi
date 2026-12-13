@@ -1358,6 +1358,7 @@ function lock() {
   saving = false;
   revision = null;
   ME = null;
+  checkedRevision = undefined;
   DB = {helpers:[],logs:[],accounts:[]};
   document.documentElement.classList.add("locked");
   document.documentElement.classList.remove("is-admin","is-owner");
@@ -1371,6 +1372,21 @@ function applyBoard(snapshot) {
   DB.helpers = (data?.helpers || []).filter(helper => helper && Number.isSafeInteger(helper.u));
   DB.logs = (data?.logs || []).filter(entry => entry && typeof entry.a === "string");
   revision = data?.revision ?? null;
+  DB.known = Array.isArray(data?.known) ? data.known : null;
+}
+
+// Loghează conturile noi adăugate din Firebase
+let checkedRevision;
+function checkAccounts() {
+  if (!ready || !ME || saving || !DB.accounts.length || revision === checkedRevision) return;
+  const known = new Set(DB.known || []);
+  const fresh = DB.accounts.filter(account => !known.has(account.id));
+  if (!fresh.length) return;
+  checkedRevision = revision;
+  const firstRun = !DB.known;
+  DB.known = [...known, ...fresh.map(account => account.id)];
+  if (firstRun) { save(); return; }
+  fresh.forEach(account => logAct("Conturi", "Cont creat", account.dn + " (" + account.r + ")", {n:"Firebase",r:""}));
 }
 
 function updateIdentity(user, member) {
@@ -1512,13 +1528,15 @@ async function start() {
         } else {
           render();
         }
+        checkAccounts();
       }, cause => deny(message(cause, "Firestore"))));
       stopListeners.push(api.onSnapshot(api.collection(store,"helperPanelMembers"), {includeMetadataChanges:true}, snapshot => {
         if (generation !== current || snapshot.metadata.fromCache) return;
-        DB.accounts = snapshot.docs.map(profile => profile.data())
+        DB.accounts = snapshot.docs.map(profile => ({...profile.data(),id:profile.id}))
           .filter(profile => profile.active === true && ["Administrator","Moderator"].includes(profile.role))
-          .map(profile => ({dn:String(profile.name || "Membru"),r:profile.role}));
+          .map(profile => ({id:profile.id,dn:String(profile.name || "Membru"),r:profile.role}));
         renderMembers();
+        checkAccounts();
       }, cause => deny(message(cause, "Firestore"))));
     }, cause => deny(message(cause, "Firestore"))));
   });
@@ -1531,7 +1549,7 @@ syncPanel = function(){
   saving = true;
   queueMicrotask(async () => {
     if (generation !== current) return;
-    const snapshot = JSON.parse(JSON.stringify({helpers:DB.helpers,logs:DB.logs}));
+    const snapshot = JSON.parse(JSON.stringify({helpers:DB.helpers,logs:DB.logs,known:DB.known || undefined}));
     const controls = Array.from(document.querySelectorAll(".sec, #tabs, #dashb, #logout, #prof, #cm"));
     const previous = controls.map(node => node.inert);
     controls.forEach(node => { node.inert = true; });
@@ -1566,7 +1584,7 @@ syncPanel = function(){
       }
     } finally {
       controls.forEach((node,index) => { node.inert = previous[index]; });
-      if (generation === current) saving = false;
+      if (generation === current) { saving = false; checkAccounts(); }
     }
   });
 };
