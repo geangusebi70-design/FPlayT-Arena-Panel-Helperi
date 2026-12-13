@@ -877,6 +877,8 @@ html::-webkit-scrollbar{display:none}
 #sbt{position:absolute;top:0;right:4px;width:6px;height:40px;border-radius:99px;background:rgba(111,224,166,.6);box-shadow:0 0 10px rgba(52,179,116,.5);cursor:grab;touch-action:none;transition:width .2s,right .2s,background .2s}
 #sbtr:hover #sbt,#sbt.drag{width:9px;right:3px;background:rgba(111,224,166,.85)}
 #sbt.drag{cursor:grabbing}
+/* footerul de jos nu apare in Loguri si Dashboard */
+html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -1116,6 +1118,7 @@ function dispName(email){
 function go(t){
   if(t==="dash"&&!isAdm())t="home";
   tab=t;
+  document.documentElement.setAttribute("data-tab",t);
   var TT={home:"Prezentare helperi",helpers:"Helperi",logs:"Loguri",members:"Membrii"};
   var h1=document.querySelector(".top h1");if(h1&&h1.firstChild)h1.firstChild.nodeValue=(TT[t]||"Evidență Helperi")+" ";
   document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t)});
