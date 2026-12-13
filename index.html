@@ -587,6 +587,38 @@ html:not(.is-owner) .own{display:none!important}
 #q:focus,#lq:focus,#mbq:focus,#pgq:focus{background-color:rgba(255,255,255,.11);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237be0a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-position:18px center}
 #q:focus::placeholder,#lq:focus::placeholder,#mbq:focus::placeholder,#pgq:focus::placeholder{opacity:.4}
 @media (min-width:561px){.pcr #pgq:focus,.pcr #mbq:focus{width:250px}}
+
+/* ===== Card helper · design curat (v5) ===== */
+.pg{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.hp{cursor:pointer;display:flex;flex-direction:column;gap:18px;padding:20px;border-radius:22px;outline:none}
+.hp:hover,.hp:focus-visible{transform:translateY(-3px);border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.4)}
+.hp:focus-visible{border-color:rgba(79,209,142,.8)}
+.hp.an{animation:hpIn .6s var(--ease) backwards;animation-delay:calc(var(--i,0)*40ms + 40ms)}
+@keyframes hpIn{from{opacity:0;transform:translateY(18px)}}
+.hp.fresh{animation:pcPop .9s var(--spring) backwards,glowP 2.8s ease-out .5s 1}
+.hh{display:flex;align-items:center;gap:12px}
+.hav{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1;
+  background:hsla(var(--h,160),55%,45%,.2);color:hsl(var(--h,160),70%,74%);border:1px solid hsla(var(--h,160),60%,60%,.35);transition:background .4s,color .4s,border-color .4s}
+.hp.s-i .hav{background:rgba(255,255,255,.07);color:#9aa39e;border-color:rgba(255,255,255,.14)}
+.hn{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.hn b{font-size:16.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hid{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hm{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hm .stt{padding:2px 9px 2px 8px;font-size:11px}
+.hs{display:grid;grid-template-columns:repeat(3,1fr)}
+.hs>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hs>div+div{border-left:1px solid rgba(255,255,255,.09)}
+.hs b{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.hs span{font-size:11.5px;color:var(--mut)}
+.hs .c1{color:#ff9d9d}.hs .c2{color:#ffd23f}.hs .c3{color:#8ec6ff}
+.hbar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:99px;transform-origin:left;background:linear-gradient(90deg,#2a9d62,#7be0a8)}
+.hp.an .hbar i{animation:grow 1s var(--ease) .3s backwards}
+.hp.s-i .hbar i{background:rgba(255,255,255,.28)}
+.hf{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.hf svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.hf em{margin-left:auto;font-style:normal;font-weight:600;color:var(--ac2);white-space:nowrap}
+.hf .nod{font-style:italic;opacity:.8}
 </style>
 <script>document.documentElement.classList.add("locked")</script>
 </head>
@@ -958,12 +990,12 @@ function profs(all){
   rows.sort(function(a,b){return(isAct(b)-isAct(a))||(tot(b)-tot(a))||String(a.name).localeCompare(String(b.name))});
   el.innerHTML=rows.length?rows.map(function(r,i){
     var a=isAct(r),an=pgAnim||!pgSeen[r.u];pgSeen[r.u]=1;
-    return '<article class="card pc '+(a?"s-a":"s-i")+(an?" an":"")+(r.u===pgFresh?" fresh":"")+'" tabindex="0" role="button" data-prof="'+esc(r.u)+'" aria-label="Profil '+esc(r.name)+'" style="--i:'+Math.min(i,14)+';--h:'+hue(r.name)+'">'+
-      '<div class="hlg pemb" aria-hidden="true"></div><div class="ph1"><div class="pav"><span class="lt">'+esc(ini(r.name))+'</span><i class="dot"></i></div>'+
-      '<div class="pi"><b class="pn">'+esc(r.name)+'</b><div class="pmeta"><span class="stt '+(a?"act":"ina")+(r.st?" man":"")+'"'+(r.st?' title="Status setat manual"':'')+'>'+(a?"Activ":"Inactiv")+'</span><span class="pid">ID '+esc(r.id)+'</span></div></div></div>'+
-      '<div class="pm"><span><b class="c1">'+(+r.bp||0)+'</b>Ban perm</span><span><b class="c2">'+(+r.bt||0)+'</b>Ban temp</span><span><b class="c3">'+(+r.av||0)+'</b>Avert.</span></div>'+
-      '<div class="pbar" title="Activitate față de cel mai activ helper"><i style="width:'+Math.round(tot(r)/mx*100)+'%"></i></div>'+
-      '<div class="pdt">'+CAL+(okDate(r.joined)?'<span>Intrat '+fmtD(r.joined)+'</span><em>'+ageS(r.joined)+'</em>':'<span class="nod">Data intrării necompletată</span>')+'</div></article>'
+    return '<article class="card hp '+(a?"s-a":"s-i")+(an?" an":"")+(r.u===pgFresh?" fresh":"")+'" tabindex="0" role="button" data-prof="'+esc(r.u)+'" aria-label="Profil '+esc(r.name)+'" style="--i:'+Math.min(i,14)+';--h:'+hue(r.name)+'">'+
+      '<div class="hh"><div class="hav">'+esc(ini(r.name))+'</div>'+
+      '<div class="hn"><b>'+esc(r.name)+'</b><div class="hm"><span class="stt '+(a?"act":"ina")+(r.st?" man":"")+'"'+(r.st?' title="Status setat manual"':'')+'>'+(a?"Activ":"Inactiv")+'</span><span class="hid">ID '+esc(r.id)+'</span></div></div></div>'+
+      '<div class="hs"><div><b class="c1">'+(+r.bp||0)+'</b><span>Ban perm</span></div><div><b class="c2">'+(+r.bt||0)+'</b><span>Ban temp</span></div><div><b class="c3">'+(+r.av||0)+'</b><span>Avert.</span></div></div>'+
+      '<div class="hbar" title="Activitate față de cel mai activ helper"><i style="width:'+Math.round(tot(r)/mx*100)+'%"></i></div>'+
+      '<div class="hf">'+CAL+(okDate(r.joined)?'<span>Intrat '+fmtD(r.joined)+'</span><em>'+ageS(r.joined)+'</em>':'<span class="nod">Data intrării necompletată</span>')+'</div></article>'
   }).join(""):'<div class="empty pe">Niciun helper găsit.</div>';
   pgAnim=false;segInd()}
 $("pg").addEventListener("click",function(e){var c=e.target.closest("[data-prof]");if(c)openProf(c.dataset.prof)});
