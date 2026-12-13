@@ -622,6 +622,13 @@ html:not(.is-owner) .own{display:none!important}
 .hf em{margin-left:auto;font-style:normal;font-weight:600;color:var(--ac2);white-space:nowrap}
 .hf .nod{font-style:italic;opacity:.8}
 
+/* status manual în dreapta numelui */
+.hp{min-width:0}
+.hnr{display:flex;align-items:center;gap:8px;min-width:0}
+.hnr b{min-width:0}
+.hnr .stt{flex:none;padding:2px 9px 2px 8px;font-size:11px}
+.hnr .stt.man.short::after{content:"M"}
+
 /* chenare mici pe cardurile helperilor */
 .hp .hid,.hp .hdate,.hp .hs>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px}
 .hp .hid{padding:2px 8px}
@@ -1129,14 +1136,20 @@ function profs(all){
   rows.sort(function(a,b){return(isAct(b)-isAct(a))||(tot(b)-tot(a))||String(a.name).localeCompare(String(b.name))});
   el.innerHTML=rows.length?rows.map(function(r,i){
     var a=isAct(r),an=pgAnim||!pgSeen[r.u];pgSeen[r.u]=1;
+    var stPill='<span class="stt '+(a?"act":"ina")+(r.st?" man":"")+'"'+(r.st?' title="Status setat manual"':'')+'>'+(a?"Activ":"Inactiv")+'</span>';
     return '<article class="card hp '+(a?"s-a":"s-i")+(an?" an":"")+(r.u===pgFresh?" fresh":"")+'" tabindex="0" role="button" data-prof="'+esc(r.u)+'" aria-label="Profil '+esc(r.name)+'" style="--i:'+Math.min(i,14)+';--h:'+hue(r.name)+'">'+
       '<div class="hh"><div class="hav">'+esc(ini(r.name))+'</div>'+
-      '<div class="hn"><b>'+esc(r.name)+'</b><div class="hm"><span class="stt '+(a?"act":"ina")+(r.st?" man":"")+'"'+(r.st?' title="Status setat manual"':'')+'>'+(a?"Activ":"Inactiv")+'</span><span class="hid">ID '+esc(r.id)+'</span></div></div></div>'+
+      '<div class="hn"><div class="hnr"><b title="'+esc(r.name)+'">'+esc(r.name)+'</b>'+(r.st?stPill:'')+'</div><div class="hm">'+(r.st?'':stPill)+'<span class="hid">ID '+esc(r.id)+'</span></div></div></div>'+
       '<div class="hs"><div><b class="c1">'+(+r.bp||0)+'</b><span>Ban perm</span></div><div><b class="c2">'+(+r.bt||0)+'</b><span>Ban temp</span></div><div><b class="c3">'+(+r.av||0)+'</b><span>Avert.</span></div></div>'+
       '<div class="hbar" title="Activitate față de cel mai activ helper"><i style="width:'+Math.round(tot(r)/mx*100)+'%"></i></div>'+
       '<div class="hf"><span class="hdate">'+CAL+(okDate(r.joined)?'<span>Intrat '+fmtD(r.joined)+'</span></span><em>'+ageS(r.joined)+'</em>':'<span class="nod">Data intrării necompletată</span></span>')+'</div></article>'
   }).join(""):'<div class="empty pe">Niciun helper găsit.</div>';
-  pgAnim=false;segInd()}
+  pgAnim=false;segInd();fitSt()}
+// dacă numele nu încape, "manual" devine "M"
+function fitSt(){$("pg").querySelectorAll(".hnr").forEach(function(row){
+  var st=row.querySelector(".stt");if(!st)return;var n=row.firstChild;
+  st.classList.remove("short");if(n.scrollWidth>n.clientWidth)st.classList.add("short")})}
+if(window.ResizeObserver)new ResizeObserver(fitSt).observe($("pg"));
 $("pg").addEventListener("click",function(e){var c=e.target.closest("[data-prof]");if(c)openProf(c.dataset.prof)});
 $("pg").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var c=e.target.closest("[data-prof]");if(c){e.preventDefault();openProf(c.dataset.prof)}});
 $("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;setSeg(b.dataset.f);profs(true)});
