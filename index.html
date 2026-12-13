@@ -349,13 +349,22 @@ html:not(.locked) .wrap{animation:fade .6s}
 /* loguri */
 .bar select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;color:var(--tx);font:inherit}
 .bar select option{background:#12261f;color:#fff}
-.lgt{min-width:780px}
-.lgt td{vertical-align:top}
-.lgt td.lt{white-space:nowrap;color:var(--mut);font-size:13px}
-.lgt td.la{font-weight:600}
-.lgt td.ld{color:var(--mut);word-break:break-word}
-.lgt td.lu{white-space:nowrap}
-.lgt td.lu .urank{margin-left:6px}
+.lgt{min-width:700px}
+.lgt th{padding:13px 16px}
+.lgt td{vertical-align:middle;padding:13px 16px;border-bottom-color:rgba(255,255,255,.07)}
+.lgt td.lt{white-space:nowrap;width:1%}
+.lgt td.lt b{display:block;font-size:14px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--tx)}
+.lgt td.lt span{display:block;margin-top:2px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lgt td.lu{white-space:nowrap;width:1%}
+.lgt td.lu{display:table-cell}
+.lgt .lav{display:inline-grid;vertical-align:middle;width:36px;height:36px;border-radius:50%;place-items:center;font-weight:800;font-size:14px;color:#fff;margin-right:11px;
+  background:linear-gradient(140deg,hsl(var(--h,160),62%,46%),hsl(calc(var(--h,160) + 40),64%,24%));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.35)}
+.lgt .lun{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;vertical-align:middle}
+.lgt .lun b{font-size:14px;font-weight:700;line-height:1.15}
+.lgt td.lk{white-space:nowrap;width:1%}
+.lgt td.la{min-width:240px}
+.lgt .lat{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--tx)}
+.lgt .lad{margin-top:3px;font-size:13px;line-height:1.5;color:var(--mut);word-break:break-word}
 .lcat{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.1)}
 .lcat[data-c="Helperi"]{background:rgba(52,179,116,.2);color:#6fe0a6}
 .lcat[data-c="Conturi"]{background:rgba(90,169,255,.18);color:#7bbcff}
@@ -637,7 +646,7 @@ html:not(.is-owner) .own{display:none!important}
       <button id="lcsv" type="button">Exportă CSV</button>
     </div>
     <div class="tw"><table class="lgt">
-      <thead><tr><th>Data și ora</th><th>Utilizator</th><th>Categorie</th><th>Acțiune</th><th>Detalii</th></tr></thead>
+      <thead><tr><th>Data și ora</th><th>Utilizator</th><th>Categorie</th><th>Acțiune</th></tr></thead>
       <tbody id="lb"></tbody>
     </table></div>
     <div class="lmore"><button id="lmore" type="button" hidden>Arată mai multe</button><span class="hint" id="lcnt"></span></div>
@@ -740,11 +749,14 @@ function logsFiltered(){
   return DB.logs.filter(function(x){return(!logC||x.c===logC)&&(!s||(x.u+" "+x.c+" "+x.a+" "+x.d).toLowerCase().indexOf(s)>-1)}).slice().reverse()}
 function renderLogs(){
   if(!$("lb"))return;
-  var a=logsFiltered(),sh=a.slice(0,logLim);
-  $("lb").innerHTML=sh.length?sh.map(function(x){
-    return '<tr><td class="lt">'+fmtT(x.t)+'</td><td class="lu"><b>'+esc(x.u)+'</b>'+(x.r?'<span class="urank" data-r="'+esc(x.r)+'">'+esc(x.r)+'</span>':'')+'</td>'+
-    '<td><span class="lcat" data-c="'+esc(x.c)+'">'+esc(x.c)+'</span></td><td class="la">'+esc(x.a)+'</td><td class="ld">'+esc(x.d)+'</td></tr>'}).join("")
-    :'<tr><td colspan="5" class="empty">'+(DB.logs.length?"Niciun rezultat pentru filtrul ales.":"Nu există loguri încă. Orice modificare va apărea aici.")+'</td></tr>';
+  var a=logsFiltered(),sh=a.slice(0,logLim),n=sh.length,step=Math.min(45,1100/Math.max(n,1));
+  $("lb").innerHTML=n?sh.map(function(x,i){
+    var t=fmtT(x.t);
+    return '<tr style="animation-delay:'+Math.round(150+i*step)+'ms"><td class="lt"><b>'+t.slice(11)+'</b><span>'+t.slice(0,10)+'</span></td>'+
+    '<td class="lu"><span class="lav" style="--h:'+hue(x.u)+'">'+esc(ini(x.u))+'</span><span class="lun"><b>'+esc(x.u)+'</b>'+(x.r?'<span class="urank" data-r="'+esc(x.r)+'">'+esc(x.r)+'</span>':'')+'</span></td>'+
+    '<td class="lk"><span class="lcat" data-c="'+esc(x.c)+'">'+esc(x.c)+'</span></td>'+
+    '<td class="la"><div class="lat">'+esc(x.a)+'</div>'+(x.d?'<div class="lad">'+esc(x.d)+'</div>':'')+'</td></tr>'}).join("")
+    :'<tr><td colspan="4" class="empty">'+(DB.logs.length?"Niciun rezultat pentru filtrul ales.":"Nu există loguri încă. Orice modificare va apărea aici.")+'</td></tr>';
   $("lmore").hidden=a.length<=logLim;
   $("lcnt").textContent=a.length?("Afișate "+sh.length+" din "+a.length):""}
 
