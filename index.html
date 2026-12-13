@@ -1104,9 +1104,17 @@ $("lgShow").onclick = function(){
   this.textContent = hide ? "Arată" : "Ascunde";
 };
 
-$("logout").onclick = async () => {
-  try { await api.signOut(auth); }
-  catch (cause) { toast(message(cause),true); }
+$("logout").onclick = () => {
+  askC({
+    tone: "info",
+    title: "Te deconectezi?",
+    msg: "Vei ieși din panou și va trebui să te autentifici din nou pentru a continua.",
+    ok: "Da, deconectează-mă",
+    cancel: "Rămân conectat"
+  }, async () => {
+    try { await api.signOut(auth); }
+    catch (cause) { toast(message(cause),true); }
+  });
 };
 
 async function start() {
