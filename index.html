@@ -1031,7 +1031,7 @@ window.onAuth=function(s){
   closeProf();go("home");render()};
 
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.tab)});
-$("dashb").onclick=function(){go(tab==="dash"?"home":"dash")};
+$("dashb").onclick=function(){go("dash")};
 $("tb").addEventListener("change",function(e){
   var el=e.target;if(!isAdm()||!el.dataset.f)return;var r=find(el.dataset.u);if(!r)return;
   var f=el.dataset.f,old=r[f];r[f]=f==="name"?(el.value.trim()||r[f]):num(el.value);
