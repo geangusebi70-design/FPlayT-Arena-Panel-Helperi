@@ -796,8 +796,8 @@ html:not(.is-owner) .own{display:none!important}
 .ne{padding:26px 18px 24px;text-align:center;color:var(--mut);font-size:13px;line-height:1.5}
 .ne svg{width:30px;height:30px;margin-bottom:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 html.locked .npop{display:none}
-.lav.lav-sec{background:rgba(229,57,53,.16)}
-.lav-sec svg{width:68%;height:68%;display:block}
+.lav.lav-sec{background:rgba(229,57,53,.18);color:#ff7a72}
+.lav-sec svg{width:60%;height:60%;display:block}
 .lav.lav-acc{background:rgba(90,169,255,.18);color:#7bbcff}
 .lav.lav-ses{background:rgba(176,132,255,.18);color:#cfb0ff}
 .lav.lav-hlp{background:rgba(63,208,135,.18);color:#6fe0a6}
@@ -1074,7 +1074,7 @@ function fmtT(t){var d=new Date(t),p=function(n){return("0"+n).slice(-2)};
 function logsFiltered(){
   var s=logQ.toLowerCase();
   return DB.logs.concat(DB.fails||[]).sort(function(a,b){return a.t-b.t}).filter(function(x){return(!logC||x.c===logC)&&(!s||(x.u+" "+x.c+" "+x.a+" "+x.d).toLowerCase().indexOf(s)>-1)}).slice().reverse()}
-var WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6 1.9 18.2A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.7-2.8L13.7 3.6a2 2 0 0 0-3.4 0z" fill="#e53935"/><path d="M12 9v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.35" fill="#fff"/></svg>';
+var WARN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.9 18.2A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.7-2.8L13.7 3.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>';
 var USER_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg>';
 var SESS_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11M11 8l4 4-4 4"/></svg>';
 function logAvatar(x){
