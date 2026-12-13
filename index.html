@@ -642,6 +642,12 @@ html:not(.is-owner) .own{display:none!important}
 .dtr input{width:auto!important;flex:none;color-scheme:dark}
 .dtr .hint{flex:1;min-width:140px}
 @media (max-width:560px){.addopen{width:100%}#addm .mbox.addc{padding:20px 16px}}
+
+/* ===== antet curat + chenar info (v7) ===== */
+#t-dash{gap:18px}
+.infob{display:flex;align-items:center;gap:11px;padding:11px 16px;border-radius:14px;font-size:13px;line-height:1.45;color:var(--mut);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13)}
+.infob svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ac2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script>document.documentElement.classList.add("locked")</script>
 </head>
@@ -685,7 +691,6 @@ html:not(.is-owner) .own{display:none!important}
   <div class="top"><div class="ttl">
     <div class="kick">FPlayT Arena</div>
     <h1>Evidență Helperi <span class="pill">Panou staff</span></h1>
-    <p class="sub" id="hello"></p>
   </div>
   <div class="hdr-logo" aria-hidden="true"><div class="hlg"></div></div>
 </div>
@@ -726,7 +731,6 @@ html:not(.is-owner) .own{display:none!important}
 
   <section class="sec" id="t-dash" hidden>
     <div class="phd">
-      <div class="pht"><h3>Profiluri helperi</h3><p id="phS"></p><p class="hint" id="phH"></p></div>
       <div class="pcr">
         <input id="pgq" placeholder="Caută helper…" autocomplete="off">
         <div class="seg" id="seg"><span class="si"></span>
@@ -735,6 +739,7 @@ html:not(.is-owner) .own{display:none!important}
         <button class="p addopen adm" id="addOpen" type="button">+ Adaugă helper</button>
       </div>
     </div>
+    <div class="infob" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="phH"></span></div>
     <div class="pg" id="pg"></div>
 
     <div class="card dtc"><h3>Date</h3><div class="btns">
@@ -882,7 +887,6 @@ function render(){stats();topList();table();profs();renderLogs();renderMembers()
 
 window.onAuth=function(s){
   ME=s;document.documentElement.classList.toggle("is-admin",isAdm());document.documentElement.classList.toggle("is-owner",isOwner());
-  $("hello").textContent="Bine ai venit, "+dispName(s.n)+". Aici urmărim activitatea helperilor de pe FPlayT Arena.";
   closeProf();go("home");render()};
 
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.tab)});
@@ -1017,7 +1021,6 @@ function profs(all){
   var H=DB.helpers,na=H.filter(isAct).length,s=pgQ.toLowerCase(),
       mx=H.reduce(function(m,r){return Math.max(m,tot(r))},1);
   $("c_all").textContent=H.length;$("c_act").textContent=na;$("c_ina").textContent=H.length-na;
-  $("phS").textContent=H.length?(H.length+(H.length===1?" helper":" helperi")+" · "+na+(na===1?" activ":" activi")+" · "+(H.length-na)+(H.length-na===1?" inactiv":" inactivi")):"Niciun helper în listă.";
   $("phH").textContent="Activ = cel puțin "+ACT_MIN+(ACT_MIN===1?" sancțiune acordată":" sancțiuni acordate")+" în total (ban permanent + ban temporar + avertismente).";
   var rows=H.filter(function(r){return(pgF==="all"||(pgF==="act")===isAct(r))&&(!s||String(r.name).toLowerCase().indexOf(s)>-1||String(r.id).indexOf(s)>-1)});
   rows.sort(function(a,b){return(isAct(b)-isAct(a))||(tot(b)-tot(a))||String(a.name).localeCompare(String(b.name))});
