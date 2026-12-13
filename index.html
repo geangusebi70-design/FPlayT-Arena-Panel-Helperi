@@ -1014,8 +1014,9 @@ function table(){
   rows.sort(function(a,b){var x=sortK==="tot"?tot(a):a[sortK],y=sortK==="tot"?tot(b):b[sortK];
     if(typeof x==="string")return x.localeCompare(y)*sortD;return ((+x||0)-(+y||0))*sortD});
   var c=function(r,f){return adm?'<td><input type="number" min="0" data-u="'+esc(r.u)+'" data-f="'+f+'" value="'+(+r[f]||0)+'"></td>':'<td class="ro">'+(+r[f]||0)+'</td>'};
-  $("tb").innerHTML=rows.length?rows.map(function(r){
-    return '<tr>'+(adm?'<td><input data-u="'+esc(r.u)+'" data-f="name" value="'+esc(r.name)+'"></td><td><input type="number" min="0" data-u="'+esc(r.u)+'" data-f="id" value="'+esc(r.id)+'" style="width:100px"></td>'
+  var step=Math.min(45,1100/Math.max(rows.length,1)); // același ritm ca la loguri
+  $("tb").innerHTML=rows.length?rows.map(function(r,i){
+    return '<tr style="animation-delay:'+Math.round(150+i*step)+'ms">'+(adm?'<td><input data-u="'+esc(r.u)+'" data-f="name" value="'+esc(r.name)+'"></td><td><input type="number" min="0" data-u="'+esc(r.u)+'" data-f="id" value="'+esc(r.id)+'" style="width:100px"></td>'
       :'<td class="ro">'+esc(r.name)+'</td><td class="ro">'+esc(r.id)+'</td>')+c(r,"bp")+c(r,"bt")+c(r,"av")+
       '<td class="tot">'+tot(r)+'</td><td><button class="pf" data-prof="'+esc(r.u)+'">Profil</button></td><td class="adm"><button class="x" data-del="'+esc(r.u)+'" title="Șterge">✕</button></td></tr>'}).join("")
     :'<tr><td colspan="8" class="empty">Niciun helper în listă.</td></tr>'}
