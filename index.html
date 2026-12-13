@@ -1375,18 +1375,26 @@ function applyBoard(snapshot) {
   DB.known = Array.isArray(data?.known) ? data.known : null;
 }
 
-// Loghează conturile noi adăugate din Firebase
+// Loghează conturile adăugate sau șterse din Firebase
 let checkedRevision;
 function checkAccounts() {
   if (!ready || !ME || saving || !DB.accounts.length || revision === checkedRevision) return;
-  const known = new Set(DB.known || []);
-  const fresh = DB.accounts.filter(account => !known.has(account.id));
-  if (!fresh.length) return;
+  const old = new Map((DB.known || []).map(entry => typeof entry === "string" ? [entry, {id:entry}] : [entry.id, entry]));
+  const ids = new Set(DB.accounts.map(account => account.id));
+  const fresh = DB.accounts.filter(account => !old.has(account.id));
+  const gone = [...old.values()].filter(entry => !ids.has(entry.id));
+  const changed = DB.accounts.some(account => {
+    const entry = old.get(account.id);
+    return !entry || entry.dn !== account.dn || entry.r !== account.r;
+  });
+  if (!changed && !gone.length) return;
   checkedRevision = revision;
   const firstRun = !DB.known;
-  DB.known = [...known, ...fresh.map(account => account.id)];
-  if (firstRun) { save(); return; }
-  fresh.forEach(account => logAct("Conturi", "Cont creat", account.dn + " (" + account.r + ")", {n:"Firebase",r:""}));
+  DB.known = DB.accounts.map(account => ({id:account.id,dn:account.dn,r:account.r}));
+  if (firstRun || (!fresh.length && !gone.length)) { save(); return; }
+  const who = {n:"Firebase",r:""};
+  fresh.forEach(account => logAct("Conturi", "Cont creat", account.dn + " (" + account.r + ")", who));
+  gone.forEach(entry => logAct("Conturi", "Cont șters", entry.dn ? entry.dn + " (" + entry.r + ")" : "UID " + entry.id, who));
 }
 
 function updateIdentity(user, member) {
