@@ -1087,7 +1087,7 @@ function render(){stats();topList();table();profs();renderLogs();renderMembers()
 
 window.onAuth=function(s){
   ME=s;document.documentElement.classList.toggle("is-admin",isAdm());document.documentElement.classList.toggle("is-owner",isOwner());
-  closeProf();go("home");render()};
+  closeProf();go("dash");render()};
 
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.tab)});
 $("dashb").onclick=function(){go("dash")};
