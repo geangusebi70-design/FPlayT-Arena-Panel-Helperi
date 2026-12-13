@@ -829,8 +829,8 @@ html.boot::after{content:"";position:fixed;left:50%;top:50%;width:38px;height:38
 .intro.out{opacity:0;pointer-events:none}
 .intro-w{position:relative;text-align:center;max-width:100%}
 .intro-t{font-family:"Caveat","Segoe Script","Brush Script MT",cursive;font-weight:600;font-size:clamp(44px,12.5vw,132px);line-height:1.15;color:#8ff0bb;text-shadow:0 0 22px rgba(52,179,116,.55),0 0 60px rgba(52,179,116,.25);white-space:nowrap}
-.intro-t span{display:inline-block}
-@keyframes inL{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(.12em)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.intro-t span{display:inline-block;padding:0 .04em}
+@keyframes inL{from{opacity:0;filter:blur(6px);transform:translateY(.15em)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes outL{to{opacity:0;filter:blur(3px);transform:translateY(-.1em)}}
 .intro-u{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
 .intro-u path{fill:none;stroke:#6fe0a6;stroke-width:3;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:drawU .9s ease 1.5s forwards}
@@ -1779,21 +1779,21 @@ function playIntro(done){
   "FPlayT Arena".split("").forEach(function(ch,i){
     var s=document.createElement("span");
     s.textContent=ch===" "?"\u00a0":ch;
-    s.style.animation="inL .42s cubic-bezier(.22,1,.36,1) "+(i*0.11).toFixed(2)+"s both";
+    s.style.animation="inL .6s ease-out "+(i*0.12).toFixed(2)+"s both";
     t.appendChild(s);
   });
   o.classList.remove("out");
   o.hidden=false;
   setTimeout(function(){
-    t.querySelectorAll("span").forEach(function(s,i){s.style.animation="outL .35s ease "+(i*0.06).toFixed(2)+"s both"});
+    t.querySelectorAll("span").forEach(function(s,i){s.style.animation="outL .45s ease "+(i*0.08).toFixed(2)+"s both"});
     if(u){u.style.transition="opacity .4s";u.style.opacity="0"}
-  },2600);
-  setTimeout(function(){o.classList.add("out")},3600);
+  },4000);
+  setTimeout(function(){o.classList.add("out")},5300);
   setTimeout(function(){
     o.hidden=true;o.classList.remove("out");
     if(u){u.style.transition="";u.style.opacity=""}
     done();
-  },4250);
+  },5950);
 }
 </script>
 </body>
