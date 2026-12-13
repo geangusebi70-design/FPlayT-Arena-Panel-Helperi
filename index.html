@@ -928,7 +928,7 @@ function fmtT(t){var d=new Date(t),p=function(n){return("0"+n).slice(-2)};
   return p(d.getDate())+"."+p(d.getMonth()+1)+"."+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())}
 function logsFiltered(){
   var s=logQ.toLowerCase();
-  return DB.logs.filter(function(x){return(!logC||x.c===logC)&&(!s||(x.u+" "+x.c+" "+x.a+" "+x.d).toLowerCase().indexOf(s)>-1)}).slice().reverse()}
+  return DB.logs.concat(DB.fails||[]).sort(function(a,b){return a.t-b.t}).filter(function(x){return(!logC||x.c===logC)&&(!s||(x.u+" "+x.c+" "+x.a+" "+x.d).toLowerCase().indexOf(s)>-1)}).slice().reverse()}
 function renderLogs(){
   if(!$("lb"))return;
   var a=logsFiltered(),sh=a.slice(0,logLim),n=sh.length,step=Math.min(45,1100/Math.max(n,1));
@@ -938,7 +938,7 @@ function renderLogs(){
     '<td class="lu"><span class="lav" style="--h:'+hue(x.u)+'">'+esc(ini(x.u))+'</span><span class="lun"><b>'+esc(x.u)+'</b>'+(x.r?'<span class="urank" data-r="'+esc(x.r)+'">'+esc(x.r)+'</span>':'')+'</span></td>'+
     '<td class="lk"><span class="lcat" data-c="'+esc(x.c)+'">'+esc(x.c)+'</span></td>'+
     '<td class="la"><div class="lat">'+esc(x.a)+'</div>'+(x.d?'<div class="lad">'+esc(x.d)+'</div>':'')+'</td></tr>'}).join("")
-    :'<tr><td colspan="4" class="empty">'+(DB.logs.length?"Niciun rezultat pentru filtrul ales.":"Nu există loguri încă. Orice modificare va apărea aici.")+'</td></tr>';
+    :'<tr><td colspan="4" class="empty">'+(DB.logs.length||(DB.fails||[]).length?"Niciun rezultat pentru filtrul ales.":"Nu există loguri încă. Orice modificare va apărea aici.")+'</td></tr>';
   $("lmore").hidden=a.length<=logLim;
   $("lcnt").textContent=a.length?("Afișate "+sh.length+" din "+a.length):""}
 
@@ -1413,6 +1413,11 @@ function show(user, member) {
   logSession(user);
 }
 
+// Doar emailul și ora; parola nu se salvează niciodată
+function logFailedLogin(email) {
+  api.addDoc(api.collection(store,"loginFailures"),{email:email.slice(0,254),t:api.serverTimestamp()}).catch(() => {});
+}
+
 function logSession(user) {
   try { if (sessionStorage.getItem("fpt_sess") === user.uid) return; } catch {}
   try { sessionStorage.setItem("fpt_sess", user.uid); } catch {}
@@ -1491,6 +1496,7 @@ async function start() {
       await api.signInWithEmailAndPassword(auth,$("lgN").value.trim(),password);
     } catch (cause) {
       error.textContent = message(cause, step);
+      if (["auth/invalid-credential","auth/wrong-password","auth/invalid-login-credentials"].includes(cause?.code)) logFailedLogin($("lgN").value.trim());
       button.disabled = false;
     } finally {
       busy = false;
@@ -1538,6 +1544,16 @@ async function start() {
         }
         checkAccounts();
       }, cause => deny(message(cause, "Firestore"))));
+      const failures = api.query(api.collection(store,"loginFailures"),api.orderBy("t","desc"),api.limit(200));
+      stopListeners.push(api.onSnapshot(failures, snapshot => {
+        if (generation !== current) return;
+        DB.fails = snapshot.docs.map(entry => {
+          const data = entry.data({serverTimestamps:"estimate"});
+          const email = String(data.email || "necunoscut");
+          return {id:entry.id,t:data.t?.toMillis() ?? Date.now(),u:email,r:"",c:"Securitate",a:"Parolă greșită",d:"Încercare de conectare cu " + email};
+        });
+        renderLogs();
+      }, () => {}));
       stopListeners.push(api.onSnapshot(api.collection(store,"helperPanelMembers"), {includeMetadataChanges:true}, snapshot => {
         if (generation !== current || snapshot.metadata.fromCache) return;
         DB.accounts = snapshot.docs.map(profile => ({...profile.data(),id:profile.id}))
