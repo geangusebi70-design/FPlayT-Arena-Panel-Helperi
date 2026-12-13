@@ -738,6 +738,9 @@ html:not(.is-owner) .own{display:none!important}
   background:hsla(var(--h,160),55%,45%,.2);color:hsl(var(--h,160),70%,74%);border:1px solid hsla(var(--h,160),60%,60%,.35)}
 .nt{min-width:0;font-size:13.5px;line-height:1.35;padding-right:16px}
 .nt b{font-weight:700}
+.ni.out .nav{filter:grayscale(.85);opacity:.75}
+.ni.out .nt{color:var(--mut)}
+.ni.out .nt b{color:var(--tx)}
 .nt span{display:block;margin-top:2px;font-size:12px;color:var(--mut)}
 .ne{padding:26px 18px 24px;text-align:center;color:var(--mut);font-size:13px;line-height:1.5}
 .ne svg{width:30px;height:30px;margin-bottom:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
@@ -1212,7 +1215,8 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
 var nSeen=null,nLast=null,nPrev=null;
 function nKey(){return"fpt_ns_"+(ME&&ME.n||"")}
 function nStore(t){nLast=t;try{localStorage.setItem(nKey(),String(t))}catch(e){}}
-function nIsLogin(x){return x&&x.c==="Sesiune"&&x.a==="Conectare"}
+function nIsLogin(x){return x&&x.c==="Sesiune"&&(x.a==="Conectare"||x.a==="Deconectare")}
+function nOut(x){return x.a==="Deconectare"}
 function nOwn(x){return !!ME&&x.u===dispName(ME.n)&&x.r===ME.r}
 function nList(){return ME?DB.logs.filter(function(x){return nIsLogin(x)&&!nOwn(x)}).slice(-30).reverse():[]}
 function nRel(t){var d=Date.now()-t;if(d<45e3)return"acum câteva secunde";if(d<36e5)return"acum "+Math.max(1,Math.round(d/6e4))+" min";
@@ -1221,8 +1225,8 @@ function nBadge(n){var b=$("bellB");b.hidden=!n;b.textContent=n>9?"9+":n}
 function nRenderList(){
   var L=nList(),un=0;
   $("nList").innerHTML=L.length?L.map(function(x){var u=nPrev!==null&&x.t>nPrev;if(u)un++;
-    return '<div class="ni'+(u?' un':'')+'"><span class="nav" style="--h:'+hue(x.u)+'">'+esc(ini(x.u))+'</span><div class="nt"><b>'+esc(x.u)+'</b> s-a conectat în panou.<span>'+(x.r?esc(x.r)+" · ":"")+nRel(x.t)+'</span></div></div>'}).join("")
-    :'<div class="ne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><div>Nicio notificare încă.<br>Vei vedea aici când se conectează alți membri.</div></div>';
+    return '<div class="ni'+(u?' un':'')+(nOut(x)?' out':'')+'"><span class="nav" style="--h:'+hue(x.u)+'">'+esc(ini(x.u))+'</span><div class="nt"><b>'+esc(x.u)+'</b> '+(nOut(x)?'s-a deconectat din panou.':'s-a conectat în panou.')+'<span>'+(x.r?esc(x.r)+" · ":"")+nRel(x.t)+'</span></div></div>'}).join("")
+    :'<div class="ne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><div>Nicio notificare încă.<br>Vei vedea aici când alți membri se conectează sau se deconectează.</div></div>';
   $("nNew").textContent=un?(un+(un===1?" nouă":" noi")):""}
 function nPlace(){var p=$("nPop"),r=$("user").getBoundingClientRect();
   p.style.bottom=(window.innerHeight-r.top+10)+"px";
@@ -1243,8 +1247,9 @@ function notifTick(){
   DB.logs.forEach(function(x){if(!nIsLogin(x))return;var id=x.id||(x.t+"|"+x.u);if(nSeen[id])return;nSeen[id]=1;if(!first&&!nOwn(x))fresh.push(x)});
   var open=!$("nPop").hidden;
   if(fresh.length){
-    var names=fresh.map(function(x){return x.u}).filter(function(n,i,a){return a.indexOf(n)===i});
-    toast(names.length===1?names[0]+" s-a conectat în panou.":names.length+" membri s-au conectat în panou.");
+    var outs=fresh.filter(nOut).length,ins=fresh.length-outs;
+    toast(fresh.length===1?fresh[0].u+(outs?" s-a deconectat din panou.":" s-a conectat în panou.")
+      :(outs===0?fresh.length+" membri s-au conectat în panou.":ins===0?fresh.length+" membri s-au deconectat din panou.":fresh.length+" notificări noi."));
     var b=$("bell");b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");
     if(open)nStore(Date.now())}
   if(open)nRenderList();
@@ -1405,10 +1410,21 @@ $("logout").onclick = () => {
     ok: "Da, deconectează-mă",
     cancel: "Rămân conectat"
   }, async () => {
+    try { await logSessionEnd(); } catch {}
     try { await api.signOut(auth); }
     catch (cause) { toast(message(cause),true); }
   });
 };
+
+async function logSessionEnd() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    logAct("Sesiune", "Deconectare", "S-a deconectat din panou.");
+    const id = DB.logs[DB.logs.length - 1]?.id;
+    const started = Date.now();
+    while (saving && Date.now() - started < 8000) await new Promise(resolve => setTimeout(resolve, 50));
+    if (DB.logs.some(entry => entry.id === id)) return;
+  }
+}
 
 async function start() {
   button.disabled = true;
