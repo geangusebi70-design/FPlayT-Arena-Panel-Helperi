@@ -591,6 +591,20 @@ html:not(.is-owner) .own{display:none!important}
 #q:focus,#lq:focus,#mbq:focus,#pgq:focus{background-color:rgba(255,255,255,.11);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237be0a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-position:18px center}
 #q:focus::placeholder,#lq:focus::placeholder,#mbq:focus::placeholder,#pgq:focus::placeholder{opacity:.4}
 @media (min-width:561px){.pcr #pgq:focus,.pcr #mbq:focus{width:250px}}
+/* bare de căutare mai vizibile + lupă animată fluid */
+.sbox{position:relative;display:flex}
+.sbox :is(#q,#lq,#mbq,#pgq){width:100%;background-image:none;background-color:rgba(8,16,12,.66);border-color:rgba(255,255,255,.3)}
+.sbox :is(#q,#lq,#mbq,#pgq):hover{border-color:rgba(255,255,255,.45)}
+.sbox :is(#q,#lq,#mbq,#pgq):focus{background-color:rgba(8,16,12,.78);border-color:rgba(79,209,142,.85)}
+.sbox :is(#q,#lq,#mbq,#pgq)::placeholder{color:#dfe7e2;font-weight:500}
+.sbox :is(#q,#lq,#mbq,#pgq):focus::placeholder{opacity:.6}
+.pcr .sbox input{width:190px}
+@media (min-width:561px){.pcr .sbox :is(#pgq,#mbq):focus{width:250px}}
+@media (max-width:560px){.pcr .sbox{width:100%}.pcr .sbox input{width:100%}}
+.sbox svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;z-index:1;fill:none;stroke:#dfe7e2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),stroke .35s ease;will-change:transform}
+.sbox:focus-within svg{stroke:#7be0a8;transform:translateX(2px) rotate(-12deg) scale(1.14)}
+@media (prefers-reduced-motion:reduce){.sbox svg{transition:stroke .35s}}
 
 /* ===== Card helper · design curat (v5) ===== */
 .pg{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
@@ -1314,6 +1328,13 @@ $("addBtn").onclick=function(){
   setTimeout(function(){var c=$("pg").querySelector(".fresh");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})},150);
   setTimeout(function(){pgFresh=null},3500)};
 
+
+// lupa e element separat, ca să poată fi animată
+["q","lq","mbq","pgq"].forEach(function(id){
+  var input=$(id),box=document.createElement("span");box.className="sbox";
+  box.style.cssText=input.style.cssText;input.style.cssText="";
+  input.parentNode.insertBefore(box,input);box.appendChild(input);
+  box.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>')});
 
 function renderMembers(){
   var query=$("mbq").value.trim().toLowerCase();
