@@ -883,6 +883,12 @@ html::-webkit-scrollbar{display:none}
 #sbt.drag{cursor:grabbing}
 /* footerul de jos nu apare in Loguri si Dashboard */
 html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
+/* ===== membri: nume mai mare, centrat putin spre stanga, iconita de grad in dreapta ===== */
+.mcard{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:84px;padding:22px 72px 22px 22px}
+.mcard .mname{flex:1;min-width:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .mico{position:absolute;right:16px;top:50%;width:46px;height:auto;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));transition:transform .5s var(--spring),filter .5s}
+.mcard:hover .mico{transform:translateY(-50%) scale(1.14) rotate(-5deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(52,179,116,.55))}
+@media (max-width:420px){.mcard{padding-right:64px}.mcard .mico{width:38px;right:12px}}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -1455,8 +1461,9 @@ function renderMembers(){
   });
   $("mbS").textContent=DB.accounts.length+" membri.";
   $("mbg").innerHTML=members.map(function(member){
-    return '<article class="card pc"><div class="ph1"><div class="pi"><b class="pn">'+esc(member.dn)+
-      '</b><div class="pmeta"><span class="urank">'+esc(member.r)+'</span></div></div></div></article>';
+    var ico=member.r==="Administrator"?AV_ADMIN:AV_MOD;
+    return '<article class="card pc mcard"><b class="pn mname" title="'+esc(member.dn)+'">'+esc(member.dn)+'</b>'+
+      '<img class="mico" src="'+ico+'" alt="'+esc(member.r)+'" draggable="false"></article>';
   }).join("")||'<div class="empty pe">Niciun membru găsit.</div>';
 }
 $("mbq").oninput=renderMembers;
