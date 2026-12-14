@@ -887,7 +887,12 @@ html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
 .mcard{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:84px;padding:22px 72px 22px 22px}
 .mcard .mname{flex:1;min-width:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard .mico{position:absolute;right:16px;top:50%;width:46px;height:auto;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));transition:transform .5s var(--spring),filter .5s}
-.mcard:hover .mico{transform:translateY(-50%) scale(1.14) rotate(-5deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(52,179,116,.55))}
+.mcard:hover .mico{transform:translateY(-50%) scale(1.14);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(52,179,116,.55))}
+/* glow in jurul iconitelor de grad (Administrator = auriu, Moderator = albastru) */
+.mcard .mico[alt="Administrator"]{filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,200,40,.6))}
+.mcard .mico[alt="Moderator"]{filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(90,169,255,.6))}
+.mcard:hover .mico[alt="Administrator"]{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,200,40,.85))}
+.mcard:hover .mico[alt="Moderator"]{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(90,169,255,.85))}
 @media (max-width:420px){.mcard{padding-right:64px}.mcard .mico{width:38px;right:12px}}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
