@@ -947,6 +947,20 @@ input::-webkit-search-cancel-button{display:none}
 .rem input[type=checkbox]::after{content:"✓";color:#fff;font-size:13px;transform:scale(0);transition:.3s var(--spring)}
 .rem input[type=checkbox]:checked::after{transform:scale(1)}
 input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-color 9999s}
+.ch .bub,.ch .me .bub{background:linear-gradient(160deg,rgba(52,179,116,.26),rgba(14,52,35,.72));border:1px solid rgba(123,224,168,.28);color:var(--tx);box-shadow:inset 0 1px 0 #ffffff1f,0 6px 18px #0004;border-radius:6px 20px 20px 20px}
+.ch .me .bub{background:linear-gradient(160deg,rgba(52,179,116,.46),rgba(20,86,56,.8));border-radius:20px 6px 20px 20px}
+.msg time{color:var(--mut);font-size:11px;padding:0 6px}
+.bw{position:relative;-webkit-touch-callout:none}
+.ch .del{position:absolute;top:-12px;right:-12px;width:32px;height:32px;padding:0;display:grid;place-content:center;border-radius:11px;background:#2a1517;border:1px solid #ff6b6b66;color:#ff8f8f;opacity:0;visibility:hidden;transform:scale(.6);transition:.25s var(--spring)}
+.ch .me .del{right:auto;left:-12px}
+.ch.sh .msg.can:hover .del,.ch .del:focus-visible{opacity:1;visibility:visible;transform:none}
+.del svg,.ctx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.msg.out{animation:out .35s var(--ease) forwards}
+@keyframes out{to{opacity:0;transform:scale(.8)}}
+.ctx{position:fixed;z-index:60;width:200px;padding:6px;display:grid;gap:2px;background:#121816;border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 44px #000b;opacity:0;visibility:hidden;transform:scale(.85);transform-origin:top left;transition:.22s var(--spring)}
+.ctx.on{opacity:1;visibility:visible;transform:none}
+.ctx button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;box-shadow:none;color:var(--tx);border-radius:11px;padding:10px}
+.ctx button:hover{background:#34b3742e}.ctx .red{color:#ff8f8f}.ctx .red:hover{background:#ff6b6b26}
 @keyframes chIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @keyframes msgL{from{opacity:0;transform:translate(-24px,12px) scale(.94)}}
 @keyframes msgR{from{opacity:0;transform:translate(24px,12px) scale(.94)}}
@@ -1582,19 +1596,26 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(ind);
 <script>
 (function(){
 var all=[],box=$("chM"),ch=$("ch");
+var TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
 function when(t){return new Date(t).toLocaleString("ro-RO",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function down(){box.scrollTop=box.scrollHeight}
 window.chatData=function(list){
   var near=box.scrollHeight-box.scrollTop-box.clientHeight<120,ids={},have={},n=0;
   list.forEach(function(m){ids[m.id]=1});
-  [].slice.call(box.querySelectorAll(".msg")).forEach(function(e){if(ids[e.dataset.id])have[e.dataset.id]=1;else e.remove()});
-  var fresh=list.filter(function(m){return !have[m.id]});
-  fresh.forEach(function(m,k){
-    var e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
-    e.style.setProperty("--i",Math.max(0,k-(fresh.length-12)));
-    e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b><time>'+when(m.t)+'</time></div><div class="bub">'+esc(m.text)+'</div>';
-    box.appendChild(e);
+  [].slice.call(box.querySelectorAll(".msg:not(.out)")).forEach(function(e){
+    if(ids[e.dataset.id])have[e.dataset.id]=e;else{e.classList.add("out");setTimeout(function(){e.remove()},350)}
   });
+  var fresh=list.filter(function(m){return !have[m.id]}),next=null;
+  for(var i=list.length-1;i>=0;i--){
+    var m=list[i],e=have[m.id];
+    if(!e){
+      e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
+      e.style.setProperty("--i",Math.max(0,12-(list.length-i)));
+      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw"><div class="bub">'+esc(m.text)+'</div><button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button></div><time>'+when(m.t)+'</time>';
+      box.insertBefore(e,next);
+    }
+    next=e;
+  }
   all=list;
   if(fresh.length&&(near||fresh[fresh.length-1].mine))down();
   if(ch.classList.contains("s"))find();
@@ -1655,6 +1676,41 @@ $("chL").onclick=function(e){
   m.scrollIntoView({block:"center",behavior:"smooth"});
   m.style.animation="none";m.classList.remove("hit");void m.offsetWidth;m.classList.add("hit");
 };
+var ctx=document.createElement("div"),hold;ctx.className="ctx";document.body.appendChild(ctx);
+function get(el){var id=el.closest(".msg").dataset.id;return all.filter(function(m){return m.id===id})[0]}
+function can(m){return !!ME&&!!m&&(m.mine||ME.r==="Administrator")}
+function hideCtx(){ctx.classList.remove("on")}
+function ask(m){
+  hideCtx();if(!can(m))return;
+  askC({tone:"warn",title:"Ștergi mesajul?",msg:m.text.slice(0,120),ok:"Șterge",cancel:"Anulează"},function(){
+    window.chatDel(m.id).catch(function(){toast("Mesajul nu s-a șters.",true)});
+  });
+}
+function showCtx(m,x,y){
+  ctx.innerHTML='<button type="button" data-a="copy">Copiază textul</button>'+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');
+  ctx.onclick=function(e){
+    var b=e.target.closest("button");if(!b)return;hideCtx();
+    if(b.dataset.a==="del")ask(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
+  };
+  ctx.style.left=Math.max(8,Math.min(x,innerWidth-210))+"px";ctx.style.top=Math.max(8,Math.min(y,innerHeight-110))+"px";
+  ctx.classList.add("on");
+}
+box.addEventListener("contextmenu",function(e){
+  var b=e.target.closest(".bw");if(!b)return;e.preventDefault();showCtx(get(b),e.clientX,e.clientY);
+});
+box.addEventListener("click",function(e){var d=e.target.closest(".del");if(d)ask(get(d))});
+box.addEventListener("pointerover",function(e){var el=e.target.closest(".msg");if(el)el.classList.toggle("can",can(get(el)))});
+function shift(e){ch.classList.toggle("sh",e.shiftKey)}
+["keydown","keyup","mousemove"].forEach(function(t){document.addEventListener(t,shift)});
+window.addEventListener("blur",function(){ch.classList.remove("sh")});
+box.addEventListener("pointerdown",function(e){
+  var b=e.target.closest(".bw");if(!b||e.pointerType!=="touch")return;
+  hold=setTimeout(function(){showCtx(get(b),e.clientX,e.clientY)},550);
+});
+["pointerup","pointercancel","pointermove"].forEach(function(t){box.addEventListener(t,function(){clearTimeout(hold)})});
+document.addEventListener("pointerdown",function(e){if(!ctx.contains(e.target))hideCtx()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideCtx()});
+box.addEventListener("scroll",hideCtx);$("tabs").addEventListener("click",hideCtx);
 $("chF").onsubmit=function(e){
   e.preventDefault();var i=$("chT"),t=i.value.trim();if(!t||!window.chatSend)return;
   i.value="";window.chatSend(t).catch(function(){if(!i.value)i.value=t;toast("Mesajul nu s-a trimis.",true)});
@@ -1929,6 +1985,10 @@ async function start() {
   });
 }
 
+window.chatDel = async id => {
+  if (!ready || !ME) throw new Error("locked");
+  await api.deleteDoc(api.doc(store,"chatMessages",id));
+};
 window.chatSend = async text => {
   if (!ready || !ME) throw new Error("locked");
   await api.addDoc(api.collection(store,"chatMessages"),{uid:auth.currentUser.uid,name:ME.dn || "Membru",role:ME.r,text:text.slice(0,1000),t:api.serverTimestamp()});
