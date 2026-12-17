@@ -903,10 +903,6 @@ html[data-tab=chat] .wrap{max-width:none;padding-top:5dvh;padding-bottom:5dvh}
 .chh h2{margin:0;font-size:21px}
 .ch input,.ch select{font:inherit;font-size:14px;color:var(--tx);color-scheme:dark;background:#0006;border:1px solid var(--bd);border-radius:14px;padding:10px 14px;min-width:0;transition:border-color .3s,box-shadow .3s}
 .ch input:focus,.ch select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #34b37440}
-#chQ{width:min(280px,45vw)}
-.chf{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:.45s var(--ease)}
-.chf>div{overflow:hidden;display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
-.ch.s .chf{grid-template-rows:1fr;opacity:1;visibility:visible}.ch.s .chf>div{padding-block:10px}
 .chb{flex:1;display:flex;min-height:0;position:relative}
 .chm{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
 .msg{align-self:flex-start;max-width:min(72%,620px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;animation:msgL .5s var(--spring) both;animation-delay:calc(var(--i,0)*45ms)}
@@ -923,11 +919,39 @@ html[data-tab=chat] .wrap{max-width:none;padding-top:5dvh;padding-bottom:5dvh}
 .chw{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--bd)}
 #chT{flex:1;border-radius:22px;padding:13px 18px}
 .chw button{border-radius:22px;padding:0 22px;transition:transform .3s var(--spring)}.chw button:hover{transform:scale(1.05)}.chw button:active{transform:scale(.92)}
+
+.chh{position:relative;z-index:5}
+.chs{position:relative;width:min(380px,55%)}
+.sbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#0007;border:1px solid var(--bd);border-radius:14px;transition:.3s var(--ease)}
+.chs.o .sbar{border-color:var(--ac);box-shadow:0 0 0 3px #34b37433}
+.sbar svg,.sit svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ch .sbar input{flex:1;width:60px;border:0;background:none;box-shadow:none;padding:5px 2px}
+#chips{display:contents}
+.ch .chip,.ch #fX{border:0;box-shadow:none;background:#ffffff17;color:var(--tx);border-radius:8px;padding:4px 8px;font-size:12px;animation:pop .3s var(--spring)}
+.ch #fX{background:none;opacity:0;pointer-events:none;transition:.3s}.ch .chs.o #fX,.ch.s #fX{opacity:.8;pointer-events:auto}
+.spop{position:absolute;right:0;left:0;top:calc(100% + 8px);max-height:60dvh;overflow-y:auto;padding:8px;background:#121816;border:1px solid var(--bd);border-radius:18px;box-shadow:0 20px 50px #000a;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top;transition:.25s var(--ease)}
+.chs.o .spop{opacity:1;visibility:visible;transform:none}
+.spop h4{margin:6px 10px;font-size:12px;color:var(--mut)}
+.ch .sit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;box-shadow:none;background:none;color:var(--tx);border-radius:12px;padding:9px 10px;animation:msgR .35s var(--ease) both;animation-delay:calc(var(--i)*30ms);transition:background .2s,transform .3s var(--spring)}
+.ch .sit:hover,.ch .sit:focus-visible,.ch .sit.on{background:#34b3742e;transform:translateX(4px);filter:none}
+.sit b{display:block;font-size:14px}.sit small{color:var(--mut)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+*{scrollbar-width:thin;scrollbar-color:#34b37466 transparent}
+html{scrollbar-width:none}
+::selection{background:#34b37488;color:#fff}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input::-webkit-search-cancel-button{display:none}
+.rem input[type=checkbox]{appearance:none;width:20px;height:20px;flex:none;margin:0;display:grid;place-content:center;border:1px solid var(--bd);border-radius:7px;background:#0006;cursor:pointer;transition:.3s var(--spring)}
+.rem input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac)}
+.rem input[type=checkbox]::after{content:"✓";color:#fff;font-size:13px;transform:scale(0);transition:.3s var(--spring)}
+.rem input[type=checkbox]:checked::after{transform:scale(1)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-color 9999s}
 @keyframes chIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @keyframes msgL{from{opacity:0;transform:translate(-24px,12px) scale(.94)}}
 @keyframes msgR{from{opacity:0;transform:translate(24px,12px) scale(.94)}}
 @keyframes hit{30%{box-shadow:0 0 0 6px #7be0a899;transform:scale(1.04)}}
-@media(max-width:800px){.chh{flex-wrap:wrap}#chQ{width:100%}.msg{max-width:90%}.ch{width:100%}.ch.s .chr{position:absolute;inset:0 0 0 auto;width:min(300px,100%);background:#0c100ef7}}
+@media(max-width:800px){.chh{flex-wrap:wrap}.chs{width:100%}.msg{max-width:90%}.ch{width:100%}.ch.s .chr{position:absolute;inset:0 0 0 auto;width:min(300px,100%);background:#0c100ef7}}
 @media(prefers-reduced-motion:reduce){.ch,.ch *{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
@@ -994,14 +1018,11 @@ html[data-tab=chat] .wrap{max-width:none;padding-top:5dvh;padding-bottom:5dvh}
 
   <section class="sec" id="t-chat" hidden>
     <div class="ch" id="ch">
-      <div class="chh"><h2>Chat Staff</h2><input id="chQ" placeholder="Caută în chat  (Ctrl+F)" autocomplete="off"></div>
-      <div class="chf"><div>
-        <select id="fU" aria-label="Utilizator"></select>
-        <select id="fR" aria-label="Grad"><option value="">Orice grad</option><option>Administrator</option><option>Moderator</option></select>
-        <select id="fC" aria-label="Conține"><option value="">Orice conținut</option><option value="link">Linkuri</option><option value="num">Numere / ID-uri</option><option value="q">Întrebări</option></select>
-        <select id="fD" aria-label="Perioadă"><option value="">Oricând</option><option value="1">Azi</option><option value="7">Ultimele 7 zile</option><option value="30">Ultimele 30 de zile</option></select>
-        <button type="button" id="fX">Închide</button>
-      </div></div>
+      <div class="chh"><h2>Chat Staff</h2><div class="chs" id="chS">
+        <div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="chips"></span><input id="chQ" placeholder="Caută  (Ctrl+F)" autocomplete="off" spellcheck="false"><button type="button" id="fX" aria-label="Închide căutarea">✕</button></div>
+        <div class="spop" id="sPop"></div>
+      </div>
+      </div>
       <div class="chb"><div class="chm" id="chM" aria-live="polite"></div><aside class="chr"><div class="chl" id="chL"></div></aside></div>
       <form class="chw" id="chF"><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button></form>
     </div>
@@ -1575,31 +1596,62 @@ window.chatData=function(list){
     box.appendChild(e);
   });
   all=list;
-  var u=$("fU"),cur=u.value,names=Array.from(new Set(list.map(function(m){return m.name})));
-  u.innerHTML='<option value="">Oricine</option>'+names.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");u.value=cur;
   if(fresh.length&&(near||fresh[fresh.length-1].mine))down();
   if(ch.classList.contains("s"))find();
 };
-function find(){
-  var q=$("chQ").value.trim().toLowerCase(),u=$("fU").value,r=$("fR").value,c=$("fC").value,d=+$("fD").value;
-  var from=d?new Date().setHours(0,0,0,0)-(d-1)*864e5:0,re={link:/https?:\/\//i,num:/\d/,q:/\?/}[c];
-  var out=all.filter(function(m){return(!q||m.text.toLowerCase().indexOf(q)>-1)&&(!u||m.name===u)&&(!r||m.role===r)&&(!re||re.test(m.text))&&m.t>=from}).reverse();
-  $("chL").innerHTML=(q||u||r||c||d)?'<b>Rezultate: '+out.length+'</b>'+out.map(function(m,i){return '<button type="button" class="res" style="--i:'+Math.min(i,15)+'" data-id="'+esc(m.id)+'"><small>'+esc(m.name)+' · '+when(m.t)+'</small>'+esc(m.text.slice(0,140))+'</button>'}).join(""):'<small>Scrie un cuvânt sau alege un filtru.</small>';
+var F={},S=$("chS");
+var IC={u:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',r:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',c:'<path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3 3 0 0 1 5 5l-9 9a1 1 0 0 1-2-2l8-8"/>',d:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
+var DEF={u:["De la un anumit utilizator","trimis de:"],r:["De la un anumit grad","grad:"],c:["Include un tip de conținut","are:"],d:["Dintr-o anumită perioadă","perioadă:"]};
+function opts(k){
+  if(k==="u")return Array.from(new Set(all.map(function(m){return m.name}))).map(function(n){return[n,n]});
+  if(k==="r")return[["Administrator","Administrator"],["Moderator","Moderator"]];
+  if(k==="c")return[["link","link"],["num","număr / ID"],["q","întrebare"]];
+  return[["1","azi"],["7","ultimele 7 zile"],["30","ultimele 30 de zile"]];
 }
-function open(){if(!ch.classList.contains("s")){ch.classList.add("s");find()}}
-function close(){ch.classList.remove("s");$("chQ").value="";["fU","fR","fC","fD"].forEach(function(i){$(i).value=""});$("chQ").blur()}
-$("chQ").addEventListener("focus",open);$("chQ").addEventListener("input",function(){open();find()});
-["fU","fR","fC","fD"].forEach(function(i){$(i).addEventListener("change",find)});
+function item(i,k,v,title,sub){return '<button type="button" class="sit'+(v&&F[k]&&F[k].v===v?' on':'')+'" style="--i:'+Math.min(i,10)+'" data-k="'+k+'" data-v="'+esc(v)+'"><svg viewBox="0 0 24 24">'+IC[k]+'</svg><span><b>'+esc(title)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></button>'}
+function menu(k){
+  var o=k?opts(k):null;
+  $("sPop").innerHTML=k?'<h4>'+DEF[k][0]+'</h4>'+o.map(function(x,i){return item(i,k,x[0],x[1])}).join("")+(o.length?'':'<h4>Nu există mesaje încă.</h4>')+'<button type="button" class="sit" style="--i:0" data-back="1">‹ Înapoi la filtre</button>'
+    :'<h4>Filtre</h4>'+Object.keys(DEF).map(function(x,i){return item(i,x,"",DEF[x][0],DEF[x][1])}).join("");
+}
+function chips(){$("chips").innerHTML=Object.keys(F).map(function(k){return '<button type="button" class="chip" data-k="'+k+'" aria-label="Elimină filtrul">'+DEF[k][1]+' '+esc(F[k].l)+' ✕</button>'}).join("")}
+function find(){
+  var q=$("chQ").value.trim().toLowerCase(),u=F.u&&F.u.v,r=F.r&&F.r.v,c=F.c&&F.c.v,d=F.d?+F.d.v:0;
+  var from=d?new Date().setHours(0,0,0,0)-(d-1)*864e5:0,re={link:/https?:\/\//i,num:/\d/,q:/\?/}[c];
+  var active=!!(q||u||r||c||d);ch.classList.toggle("s",active);
+  if(!active)return;
+  var out=all.filter(function(m){return(!q||m.text.toLowerCase().indexOf(q)>-1)&&(!u||m.name===u)&&(!r||m.role===r)&&(!re||re.test(m.text))&&m.t>=from}).reverse();
+  $("chL").innerHTML='<b>Rezultate: '+out.length+'</b>'+out.map(function(m,i){return '<button type="button" class="res" style="--i:'+Math.min(i,15)+'" data-id="'+esc(m.id)+'"><small>'+esc(m.name)+' · '+when(m.t)+'</small>'+esc(m.text.slice(0,140))+'</button>'}).join("");
+}
+function open(){if(!S.classList.contains("o")){menu();S.classList.add("o")}}
+function hide(){S.classList.remove("o")}
+function close(){hide();F={};chips();$("chQ").value="";$("chQ").blur();ch.classList.remove("s")}
+$("chQ").addEventListener("focus",open);$("chQ").addEventListener("click",open);
+$("chQ").addEventListener("input",function(){find();hide()});
+$("chQ").addEventListener("keydown",function(e){if(e.key==="Enter"){hide();find()}});
+$("sPop").onclick=function(e){
+  var b=e.target.closest(".sit");if(!b)return;
+  if(b.dataset.back)return menu();
+  var k=b.dataset.k,v=b.dataset.v;
+  if(!v)return menu(k);
+  F[k]={v:v,l:opts(k).filter(function(x){return x[0]===v})[0][1]};
+  chips();hide();find();
+};
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;delete F[b.dataset.k];chips();find()};
 $("fX").onclick=close;
+document.addEventListener("pointerdown",function(e){
+  if($("t-chat").hidden||e.target.closest("#chS,.chr"))return;
+  close();
+});
 document.addEventListener("keydown",function(e){
   if($("t-chat").hidden||document.documentElement.classList.contains("locked"))return;
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();open();$("chQ").focus()}
-  else if(e.key==="Escape"&&ch.classList.contains("s"))close();
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();$("chQ").focus();open()}
+  else if(e.key==="Escape")close();
 });
 $("chL").onclick=function(e){
   var b=e.target.closest(".res");if(!b)return;
   var m=box.querySelector('[data-id="'+CSS.escape(b.dataset.id)+'"]');if(!m)return;
-  if(innerWidth<=800)close();
+  hide();if(innerWidth<=800)close();
   m.scrollIntoView({block:"center",behavior:"smooth"});
   m.style.animation="none";m.classList.remove("hit");void m.offsetWidth;m.classList.add("hit");
 };
