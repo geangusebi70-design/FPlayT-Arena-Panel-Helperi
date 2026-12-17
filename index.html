@@ -965,13 +965,154 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
 .spop{overflow-x:hidden;scrollbar-width:none}
 .spop::-webkit-scrollbar{display:none}
 .ch .sit{animation-name:sitIn}
-@keyframes sitIn{from{opacity:0}}
+@keyframes sitIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
 @keyframes chIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @keyframes msgL{from{opacity:0;transform:translate(-24px,12px) scale(.94)}}
 @keyframes msgR{from{opacity:0;transform:translate(24px,12px) scale(.94)}}
 @keyframes hit{30%{box-shadow:0 0 0 6px #7be0a899;transform:scale(1.04)}}
 @media(max-width:800px){.chh{flex-wrap:wrap}.chs{width:100%}.msg{max-width:90%}.ch{width:100%}.ch.s .chr{position:absolute;inset:0 0 0 auto;width:min(300px,100%);background:#0c100ef7}}
-@media(prefers-reduced-motion:reduce){.ch,.ch *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ch .msg,.ch .msg *{animation:none!important}}
+/* ===== filtru loguri: chevronul <svg class="ch"> nu mai primeste stilurile containerului de chat ===== */
+.ddb svg.ch{display:block;flex:none;width:14px;height:14px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;animation:none}
+
+/* ===== chat: buton +, meniu, atasamente, poze, sondaje ===== */
+.chw{position:relative;z-index:6}
+.plw{position:relative;display:flex;flex:none}
+.chw .plus{width:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--tx);transition:transform .4s var(--spring),background .3s,border-color .3s,box-shadow .3s}
+.chw .plus:hover{transform:scale(1.08);background:rgba(52,179,116,.22);border-color:rgba(123,224,168,.55)}
+.chw .plus:active{transform:scale(.92)}
+.plus svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;transition:transform .5s var(--spring)}
+.plw.o .plus svg{transform:rotate(135deg)}
+.chw .plw.o .plus{background:rgba(52,179,116,.28);border-color:rgba(123,224,168,.7);box-shadow:0 0 0 4px rgba(52,179,116,.16)}
+.pmenu{position:absolute;left:0;bottom:calc(100% + 14px);z-index:8;width:285px;padding:8px;border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(13,19,16,.96);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 54px rgba(0,0,0,.6),0 0 40px rgba(52,179,116,.12);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  transform-origin:bottom left;opacity:0;visibility:hidden;transform:translateY(16px) scale(.82);
+  transition:transform .5s var(--spring),opacity .25s var(--ease),visibility 0s linear .5s}
+.pmenu::after{content:"";position:absolute;left:17px;bottom:-7px;width:12px;height:12px;transform:rotate(45deg);background:rgba(13,19,16,.96);border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);border-radius:0 0 4px 0}
+.plw.o .pmenu{opacity:1;visibility:visible;transform:none;transition-delay:0s,0s,0s}
+.chw .pmenu .pmi{display:flex;align-items:center;gap:13px;width:100%;padding:11px 12px;border:0;border-radius:15px;background:transparent;box-shadow:none;text-align:left;color:var(--tx);
+  opacity:0;transform:translateX(-14px);transition:opacity .3s var(--ease),transform .45s var(--spring),background .2s}
+.plw.o .pmenu .pmi{opacity:1;transform:none;transition-delay:calc(var(--i)*60ms + 80ms),calc(var(--i)*60ms + 80ms),0s}
+.chw .pmenu .pmi:hover,.chw .pmenu .pmi:focus-visible{background:rgba(52,179,116,.2);transform:translateX(4px);box-shadow:none;outline:0;transition-delay:0s}
+.chw .pmenu .pmi:active{transform:scale(.97)}
+.pmz{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(52,179,116,.18);border:1px solid rgba(123,224,168,.3);color:#7be0a8;transition:transform .4s var(--spring)}
+.pmz svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pmi:hover .pmz{transform:scale(1.1) rotate(-6deg)}
+.pmi b{display:block;font-size:14px}.pmi small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+
+.chAtt{display:grid;grid-template-rows:0fr;opacity:0;border-top:1px solid transparent;transition:grid-template-rows .45s var(--ease),opacity .3s var(--ease),border-color .3s}
+.chAtt.on{grid-template-rows:1fr;opacity:1;border-top-color:var(--bd)}
+.chAi{overflow:hidden;min-height:0;padding:0 20px}
+.attc{position:relative;display:inline-flex;margin:14px 0 4px;animation:attIn .5s var(--spring) both}
+.attc img{display:block;height:92px;max-width:220px;object-fit:cover;border-radius:15px;border:1px solid var(--bd);box-shadow:0 8px 22px #0006}
+.chw .attc{margin:0}
+.chAi .attx{position:absolute;top:-9px;right:-9px;width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:12px;background:#2a1517;border:1px solid #ff6b6b66;color:#ff8f8f;transition:transform .3s var(--spring),background .2s}
+.chAi .attx:hover{transform:scale(1.12);background:#3a1c1f}
+.atts{position:absolute;left:8px;bottom:7px;padding:2px 8px;border-radius:999px;font-size:11px;background:#000a;color:#e8efe9}
+.attc.busy{width:92px;height:92px;border-radius:15px;border:1px dashed rgba(123,224,168,.5);background:rgba(52,179,116,.08);align-items:center;justify-content:center}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(123,224,168,.25);border-top-color:#7be0a8;animation:spinA .8s linear infinite}
+@keyframes spinA{to{transform:rotate(360deg)}}
+@keyframes attIn{from{opacity:0;transform:translateY(10px) scale(.85)}}
+
+.ch .imgb{padding:6px;border-radius:20px}
+.cimg{display:block;max-width:100%;height:auto;border-radius:15px;cursor:zoom-in;background:rgba(0,0,0,.25);opacity:0;transition:opacity .5s var(--ease),filter .3s;-webkit-user-drag:none;user-select:none}
+.cimg.ld{opacity:1}.cimg:hover{filter:brightness(1.07)}
+.imgb .cap{padding:9px 9px 4px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.pend .cimg{opacity:.55}
+@media(max-width:800px){.cimg{max-width:min(100%,76vw)}}
+
+.ch .pollb{min-width:min(310px,72vw);padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px;white-space:normal}
+.pq{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere;margin-bottom:2px}
+.pq svg{width:19px;height:19px;flex:none;margin-top:1px;fill:none;stroke:#7be0a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch .po{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:13px;overflow:hidden;isolation:isolate;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.12);box-shadow:none;transition:transform .35s var(--spring),border-color .25s,background .25s}
+.ch .po:hover{transform:translateX(3px);border-color:rgba(123,224,168,.5);background:rgba(0,0,0,.3);box-shadow:none}
+.ch .po:active{transform:scale(.98)}
+.ch .po.on{border-color:rgba(123,224,168,.75)}
+.pbf{position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,rgba(52,179,116,.55),rgba(123,224,168,.26));transition:transform .8s var(--ease);animation:pbIn .9s var(--ease) both}
+@keyframes pbIn{from{transform:scaleX(0)}}
+.pck{width:20px;height:20px;flex:none;border-radius:50%;border:1.6px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.multi .pck{border-radius:7px}
+.pck svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);transition:transform .4s var(--spring)}
+.po.on .pck{background:var(--ac);border-color:var(--ac)}.po.on .pck svg{transform:scale(1)}
+.pt{flex:1;overflow-wrap:anywhere;font-size:14px;line-height:1.3}
+.pp{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:var(--ac2);white-space:nowrap}
+.pmeta{font-size:11.5px;color:var(--mut);padding:2px 2px 0}
+
+.pmod{position:fixed;inset:0;z-index:65;display:flex;padding:20px;overflow-y:auto;background:rgba(3,7,5,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s var(--ease),backdrop-filter .5s var(--ease),-webkit-backdrop-filter .5s var(--ease)}
+.pmod.on{background:rgba(3,7,5,.62);-webkit-backdrop-filter:blur(11px) saturate(1.25);backdrop-filter:blur(11px) saturate(1.25)}
+.pbox{position:relative;width:100%;max-width:470px;margin:auto;padding:26px 24px 22px;border-radius:30px;isolation:isolate;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.04)),rgba(13,19,16,.8);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 34px 90px rgba(0,0,0,.65),0 0 70px rgba(79,209,142,.2);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);
+  opacity:0;transform:translateY(46px) scale(.84) rotateX(12deg);transition:transform .7s var(--spring),opacity .35s var(--ease)}
+.pmod.on .pbox{opacity:1;transform:none}
+.pmh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pmh h3{margin:0;font-size:19px}.pmh p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.pmic{width:50px;height:50px;flex:none;border-radius:17px;display:grid;place-items:center;color:#7be0a8;background:radial-gradient(circle at 30% 25%,rgba(79,209,142,.38),rgba(79,209,142,.1) 70%);border:1px solid rgba(79,209,142,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(79,209,142,.3)}
+.pmic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pmod.on .pmic{animation:attIn .7s .15s var(--spring) both}
+.pml{display:block;margin:14px 0 7px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.pbox input{width:100%;padding:12px 14px;font-size:14.5px}
+.pbox input:focus{box-shadow:0 0 0 3px rgba(52,179,116,.28)}
+.pmo{display:grid;gap:2px;counter-reset:o}
+.pmr{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:0 -6px;overflow:hidden;max-height:64px;animation:pmrIn .5s var(--spring) both}
+.pmr.rm{animation:pmrOut .28s var(--ease) forwards;pointer-events:none}
+@keyframes pmrIn{from{opacity:0;transform:translateX(-20px) scale(.95);max-height:0;padding-top:0;padding-bottom:0}}
+@keyframes pmrOut{to{opacity:0;transform:translateX(20px) scale(.95);max-height:0;padding-top:0;padding-bottom:0}}
+.pmn{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(52,179,116,.2);color:#7be0a8}
+.pmn::before{counter-increment:o;content:counter(o)}
+.pbox .pmx{width:34px;height:34px;flex:none;padding:0;display:grid;place-items:center;border-radius:11px;font-size:12px;background:transparent;border-color:transparent;color:var(--mut);box-shadow:none}
+.pbox .pmx:hover{transform:none;background:rgba(255,107,107,.16);color:#ff8f8f;box-shadow:none}
+.pmo[data-n="2"] .pmx{visibility:hidden}
+.pbox .pmadd{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 14px;border-radius:13px;font-size:13.5px;font-weight:600;color:#7be0a8;background:rgba(52,179,116,.12);border:1px dashed rgba(123,224,168,.45);box-shadow:none}
+.pbox .pmadd:hover{transform:translateY(-1px);background:rgba(52,179,116,.2);box-shadow:none}
+.pbox .pmadd:disabled{opacity:.4;cursor:default;transform:none}
+.pmadd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pmsw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:13px 14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1)}
+.pmsw b{display:block;font-size:14px}.pmsw small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.pbox .swt{position:relative;flex:none;width:50px;height:30px;padding:0;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);box-shadow:none;transition:background .3s,border-color .3s}
+.pbox .swt:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.18)}
+.swt i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .45s var(--spring)}
+.pbox .swt[aria-checked="true"]{background:linear-gradient(135deg,#43d08c,#1f8f5a);border-color:rgba(255,255,255,.35)}
+.swt[aria-checked="true"] i{transform:translateX(20px)}
+.pmf{display:flex;gap:10px;margin-top:20px}
+.pmf button{flex:1;padding:13px 16px;border-radius:16px;font-weight:700;font-size:14.5px}
+.shk{animation:shk .4s var(--ease)}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lbx{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;cursor:zoom-out;background:rgba(3,7,5,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .4s var(--ease),backdrop-filter .5s var(--ease),-webkit-backdrop-filter .5s var(--ease)}
+.lbx.on{background:rgba(3,7,5,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lbx img{max-width:94vw;max-height:90dvh;border-radius:18px;box-shadow:0 30px 90px #000c;opacity:0;transform:scale(.78);transition:transform .6s var(--spring),opacity .3s var(--ease)}
+.lbx.on img{opacity:1;transform:none}
+
+/* animatiile filtrelor + ale noilor elemente raman active si cand sistemul cere "reduced motion" */
+@media (prefers-reduced-motion:reduce){
+  .ch .chs .spop{transition-duration:.25s!important}
+  .ch .chs .sbar{transition-duration:.3s!important}
+  .ch .sit{animation-duration:.35s!important;transition-duration:.2s,.3s!important}
+  .ch .chip,.ch #fX{animation-duration:.3s!important;transition-duration:.3s!important}
+  .ch .chr{transition-duration:.45s!important}
+  .ch .res{animation-duration:.4s!important;transition-duration:.3s!important}
+  .ddb svg.ch,.ddb .ch{transition-duration:.35s!important}
+  .fpop{animation-duration:.32s!important}
+  .chw .plus{transition-duration:.4s,.3s,.3s,.3s!important}
+  .plus svg{transition-duration:.5s!important}
+  .pmenu{transition-duration:.5s,.25s,0s!important}
+  .chw .pmenu .pmi{transition-duration:.3s,.45s,.2s!important}
+  .pmz{transition-duration:.4s!important}
+  .chAtt{transition-duration:.45s,.3s,.3s!important}
+  .attc,.pmod.on .pmic{animation-duration:.5s!important}
+  .spin{animation-duration:.8s!important;animation-iteration-count:infinite!important}
+  .cimg{transition-duration:.5s,.3s!important}
+  .ch .po{transition-duration:.35s,.25s,.25s!important}
+  .pbf{transition-duration:.8s!important;animation-duration:.9s!important}
+  .pck{transition-duration:.25s!important}.pck svg{transition-duration:.4s!important}
+  .pmod,.lbx{transition-duration:.4s,.5s,.5s!important}
+  .pbox{transition-duration:.7s,.35s!important}
+  .pmr{animation-duration:.5s!important}.pmr.rm{animation-duration:.28s!important}
+  .pbox .swt{transition-duration:.3s,.3s!important}.swt i{transition-duration:.45s!important}
+  .shk{animation-duration:.4s!important}
+  .lbx img{transition-duration:.6s,.3s!important}
+}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -1043,7 +1184,8 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
       </div>
       </div>
       <div class="chb"><div class="chm" id="chM" aria-live="polite"></div><aside class="chr"><div class="chl" id="chL"></div></aside></div>
-      <form class="chw" id="chF"><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button></form>
+      <div class="chAtt" id="chAtt"><div class="chAi" id="chAi"></div></div>
+      <form class="chw" id="chF"><div class="plw" id="plW"><button type="button" class="plus" id="plB" aria-label="Adaugă" aria-haspopup="menu" aria-expanded="false" aria-controls="plM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pmenu" id="plM" role="menu" aria-label="Adaugă în chat"><button type="button" class="pmi" role="menuitem" data-a="file" style="--i:0"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span><b>Încarcă un fișier</b><small>Poze din calculator sau telefon</small></span></button><button type="button" class="pmi" role="menuitem" data-a="poll" style="--i:1"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Creează un sondaj</b><small>Întreabă staff-ul și strânge voturi</small></span></button></div></div><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button><input type="file" id="chFile" accept="image/*" hidden></form>
     </div>
   </section>
 
@@ -1621,9 +1763,10 @@ function paint(){
     if(!e){
       e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
       e.style.setProperty("--i",Math.max(0,12-(list.length-i)));
-      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw"><div class="bub">'+esc(m.text)+'</div><button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button></div><time>'+when(m.t)+'</time>';
+      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw">'+bubHTML(m)+'<button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button></div><time>'+when(m.t)+'</time>';
       box.insertBefore(e,next);
     }
+    if(m.poll&&have[m.id])updPoll(e,m);
     next=e;
   }
   all=list;
@@ -1647,16 +1790,16 @@ function fly(id){
   });
   $("chF").querySelector("button").animate([{transform:"scale(.86)"},{transform:"scale(1.1)",offset:.5},{transform:"none"}],{duration:450,easing:soft});
 }
-function send(t){
-  var id=window.chatNewId(),old=[].map.call(box.querySelectorAll(".msg"),function(e){return[e,e.getBoundingClientRect().top]});
-  pend[id]={id:id,mine:true,name:ME.dn||"Membru",role:ME.r,text:t,t:Date.now()};
+function send(t,x){
+  x=x||{};var id=window.chatNewId(),old=[].map.call(box.querySelectorAll(".msg"),function(e){return[e,e.getBoundingClientRect().top]});
+  pend[id]={id:id,mine:true,name:ME.dn||"Membru",role:ME.r,text:t,t:Date.now(),img:x.img||"",w:x.w||0,h:x.h||0,poll:x.poll||null,votes:{}};
   paint();
   var el=box.querySelector('[data-id="'+id+'"]');el.style.animation="none";
   box.style.scrollBehavior="auto";down();box.style.scrollBehavior="";
   old.forEach(function(o){var d=o[1]-o[0].getBoundingClientRect().top;if(d){o[0].style.animation="none";o[0].animate([{translate:"0 "+d+"px"},{translate:"0 0"}],{duration:550,easing:"cubic-bezier(.16,1,.3,1)"})}});
   fly(id);
-  window.chatSend(t,id).catch(function(){
-    delete pend[id];paint();if(!$("chT").value)$("chT").value=t;toast("Mesajul nu s-a trimis.",true);
+  window.chatSend(t,id,x).catch(function(){
+    delete pend[id];paint();if(t&&!$("chT").value)$("chT").value=t;if(x.img&&!att){att=x;showAtt()}toast(x.poll?"Sondajul nu s-a trimis.":"Mesajul nu s-a trimis.",true);
   });
 }
 var F={},S=$("chS");
@@ -1681,7 +1824,7 @@ function find(){
   var active=!!(q||u||r||c||d);ch.classList.toggle("s",active);
   if(!active)return;
   var out=all.filter(function(m){return(!q||m.text.toLowerCase().indexOf(q)>-1)&&(!u||m.name===u)&&(!r||m.role===r)&&(!re||re.test(m.text))&&m.t>=from}).reverse();
-  $("chL").innerHTML='<b>Rezultate: '+out.length+'</b>'+out.map(function(m,i){return '<button type="button" class="res" style="--i:'+Math.min(i,15)+'" data-id="'+esc(m.id)+'"><small>'+esc(m.name)+' · '+when(m.t)+'</small>'+esc(m.text.slice(0,140))+'</button>'}).join("");
+  $("chL").innerHTML='<b>Rezultate: '+out.length+'</b>'+out.map(function(m,i){return '<button type="button" class="res" style="--i:'+Math.min(i,15)+'" data-id="'+esc(m.id)+'"><small>'+esc(m.name)+' · '+when(m.t)+'</small>'+esc((m.text||(m.img?"Poză":"")).slice(0,140))+'</button>'}).join("");
 }
 function open(){if(!S.classList.contains("o")){menu();S.classList.add("o")}}
 function hide(){S.classList.remove("o")}
@@ -1721,12 +1864,12 @@ function can(m){return !!ME&&!!m&&(m.mine||ME.r==="Administrator")}
 function hideCtx(){ctx.classList.remove("on")}
 function ask(m){
   hideCtx();if(!can(m))return;
-  askC({tone:"warn",title:"Ștergi mesajul?",msg:m.text.slice(0,120),ok:"Șterge",cancel:"Anulează"},function(){
+  askC({tone:"warn",title:"Ștergi mesajul?",msg:(m.text||(m.img?"Poză":"")).slice(0,120),ok:"Șterge",cancel:"Anulează"},function(){
     window.chatDel(m.id).catch(function(){toast("Mesajul nu s-a șters.",true)});
   });
 }
 function showCtx(m,x,y){
-  ctx.innerHTML='<button type="button" data-a="copy">Copiază textul</button>'+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');
+  ctx.innerHTML=(m.text?'<button type="button" data-a="copy">Copiază textul</button>':'')+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');if(!ctx.innerHTML)return;
   ctx.onclick=function(e){
     var b=e.target.closest("button");if(!b)return;hideCtx();
     if(b.dataset.a==="del")ask(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
@@ -1750,10 +1893,180 @@ box.addEventListener("pointerdown",function(e){
 document.addEventListener("pointerdown",function(e){if(!ctx.contains(e.target))hideCtx()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hideCtx()});
 box.addEventListener("scroll",hideCtx);$("tabs").addEventListener("click",hideCtx);
-$("chF").onsubmit=function(e){
-  e.preventDefault();var i=$("chT"),t=i.value.trim();if(!t||!window.chatSend)return;
+/* ===== + meniu, poze, sondaje ===== */
+var att=null,attBusy=false,attTok=0,CHKP='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function imgStyle(m){var w=+m.w,h=+m.h;if(!(w>0&&h>0))return"";var s=Math.min(1,420/w,380/h);return' style="width:'+Math.round(w*s)+'px;aspect-ratio:'+w+'/'+h+'"'}
+function bubHTML(m){
+  if(m.poll)return'<div class="bub pollb'+(m.poll.multi?' multi':'')+'">'+pollHTML(m)+'</div>';
+  if(m.img)return'<div class="bub imgb"><img class="cimg" src="'+m.img+'" alt="Poză"'+imgStyle(m)+' draggable="false">'+(m.text?'<div class="cap">'+esc(m.text)+'</div>':'')+'</div>';
+  return'<div class="bub">'+esc(m.text)+'</div>';
+}
+function tally(m){
+  var cnt=m.poll.o.map(function(){return 0}),voters=0,v=m.votes||{},mine=v[window.chatUid?window.chatUid():""]||[];
+  Object.keys(v).forEach(function(u){var a=v[u]||[];if(a.length)voters++;a.forEach(function(i){if(cnt[i]!==undefined)cnt[i]++})});
+  return{cnt:cnt,voters:voters,mine:mine};
+}
+function metaOf(m,t){return(t.voters===1?"1 vot":t.voters+" voturi")+" · "+(m.poll.multi?"răspunsuri multiple":"un singur răspuns")}
+function pollHTML(m){
+  var t=tally(m);
+  return'<div class="pq"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>'+esc(m.poll.q)+'</span></div>'+
+    m.poll.o.map(function(o,i){var p=t.voters?t.cnt[i]/t.voters:0;
+      return'<button type="button" class="po'+(t.mine.indexOf(i)>-1?' on':'')+'" data-i="'+i+'" style="--p:'+p+'"><span class="pbf"></span><span class="pck">'+CHKP+'</span><span class="pt">'+esc(o)+'</span><span class="pp">'+t.cnt[i]+' · '+Math.round(p*100)+'%</span></button>'}).join("")+
+    '<div class="pmeta">'+metaOf(m,t)+'</div>';
+}
+function updPoll(e,m){
+  var t=tally(m);
+  [].forEach.call(e.querySelectorAll(".po"),function(b,i){
+    var p=t.voters?t.cnt[i]/t.voters:0;
+    b.style.setProperty("--p",p);b.classList.toggle("on",t.mine.indexOf(i)>-1);
+    b.querySelector(".pp").textContent=t.cnt[i]+" · "+Math.round(p*100)+"%";
+  });
+  var me=e.querySelector(".pmeta");if(me)me.textContent=metaOf(m,t);
+}
+function vote(po){
+  var m=get(po),i=+po.dataset.i;
+  if(!m||!m.poll||!window.chatVote||!ME)return;
+  if(pend[m.id]){toast("Sondajul se trimite încă…");return}
+  var uid=window.chatUid(),v=m.votes||(m.votes={}),prev=(v[uid]||[]).slice(),k=prev.indexOf(i),nx,msg=po.closest(".msg");
+  nx=m.poll.multi?(k>-1?prev.filter(function(x){return x!==i}):prev.concat(i)):(k>-1?[]:[i]);
+  v[uid]=nx;updPoll(msg,m);
+  window.chatVote(m.id,nx).catch(function(){v[uid]=prev;updPoll(msg,m);toast("Votul nu s-a trimis.",true)});
+}
+box.addEventListener("click",function(e){
+  var po=e.target.closest(".po");if(po){vote(po);return}
+  var im=e.target.closest(".cimg");if(im)lbx(im.currentSrc||im.src);
+});
+function imgDone(e){if(e.target&&e.target.classList&&e.target.classList.contains("cimg"))e.target.classList.add("ld")}
+box.addEventListener("load",imgDone,true);box.addEventListener("error",imgDone,true);
+function lbx(src){
+  var o=document.createElement("div");o.className="lbx";o.innerHTML='<img alt="" src="'+src+'">';document.body.appendChild(o);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("on")})});
+  function cl(){o.classList.remove("on");document.removeEventListener("keydown",k,true);setTimeout(function(){o.remove()},450)}
+  function k(e){if(e.key==="Escape"){e.stopPropagation();cl()}}
+  o.onclick=cl;document.addEventListener("keydown",k,true);
+}
+/* poza: redimensionare + comprimare (se salveaza direct in mesaj) */
+function shrink(file){return new Promise(function(res,rej){
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    URL.revokeObjectURL(u);
+    var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return rej(new Error("bad"));
+    var s=Math.min(1,1100/Math.max(w,h)),q=.86,out,cw,chh;
+    for(var n=0;n<9;n++){
+      cw=Math.max(1,Math.round(w*s));chh=Math.max(1,Math.round(h*s));
+      var c=document.createElement("canvas");c.width=cw;c.height=chh;var x=c.getContext("2d");x.drawImage(im,0,0,cw,chh);
+      out=c.toDataURL("image/webp",q);
+      if(out.indexOf("data:image/webp")!==0){x.globalCompositeOperation="destination-over";x.fillStyle="#0e1612";x.fillRect(0,0,cw,chh);out=c.toDataURL("image/jpeg",q)}
+      if(out.length<330000)return res({img:out,w:cw,h:chh});
+      q=Math.max(.5,q-.08);s*=.86;
+    }
+    rej(new Error("big"));
+  };
+  im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("bad"))};
+  im.src=u;
+})}
+function showAtt(){
+  $("chAi").innerHTML='<div class="attc"><img src="'+att.img+'" alt="Previzualizare"><button type="button" class="attx" aria-label="Elimină poza">✕</button><span class="atts">'+Math.max(1,Math.round(att.img.length*.75/1024))+' KB</span></div>';
+  $("chAtt").classList.add("on");
+}
+function clearAtt(){
+  attTok++;att=null;attBusy=false;$("chAtt").classList.remove("on");
+  setTimeout(function(){if(!att&&!attBusy)$("chAi").innerHTML=""},500);
+}
+function setAtt(f){
+  if(!f||!/^image\//.test(f.type)){toast("Momentan se pot trimite doar poze.",true);return}
+  if(f.size>25*1048576){toast("Poza e prea mare (maxim 25 MB).",true);return}
+  var tok=++attTok;att=null;attBusy=true;
+  $("chAi").innerHTML='<div class="attc busy"><span class="spin"></span></div>';$("chAtt").classList.add("on");
+  shrink(f).then(function(r){if(tok!==attTok)return;attBusy=false;att=r;showAtt()})
+    .catch(function(){if(tok!==attTok)return;clearAtt();toast("Poza nu a putut fi procesată.",true)});
+}
+$("chAi").addEventListener("click",function(e){if(e.target.closest(".attx"))clearAtt()});
+$("chFile").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(f)setAtt(f)});
+document.addEventListener("paste",function(e){
+  if($("t-chat").hidden||document.documentElement.classList.contains("locked")||(pmEl&&pmEl.classList.contains("on")))return;
+  var it=e.clipboardData&&e.clipboardData.items,f=null;
+  if(it)for(var i=0;i<it.length;i++)if(it[i].kind==="file"&&/^image\//.test(it[i].type)){f=it[i].getAsFile();break}
+  if(!f)return;e.preventDefault();setAtt(f);
+});
+/* meniul + */
+var plW=$("plW"),plB=$("plB");
+function plClose(){plW.classList.remove("o");plB.setAttribute("aria-expanded","false")}
+plB.addEventListener("click",function(){var o=plW.classList.toggle("o");plB.setAttribute("aria-expanded",o?"true":"false")});
+document.addEventListener("pointerdown",function(e){if(!plW.contains(e.target))plClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")plClose()});
+$("plM").addEventListener("click",function(e){
+  var b=e.target.closest(".pmi");if(!b)return;plClose();
   if(!ME)return;
-  i.value="";send(t);
+  if(b.dataset.a==="file")$("chFile").click();else pmOpen();
+});
+/* pop-up sondaj */
+var pmEl=null,pmMulti=false;
+function shk(el){el.classList.remove("shk");void el.offsetWidth;el.classList.add("shk")}
+function pmRows(){return pmEl.querySelectorAll(".pmr:not(.rm)")}
+function pmSync(){var n=pmRows().length;pmEl.querySelector(".pmo").dataset.n=n;pmEl.querySelector("#pmAdd").disabled=n>=8}
+function pmAddRow(val,focus){
+  var r=document.createElement("div");r.className="pmr";
+  r.innerHTML='<span class="pmn"></span><input maxlength="80" placeholder="Variantă de răspuns" autocomplete="off" spellcheck="false"><button type="button" class="pmx" aria-label="Șterge varianta">✕</button>';
+  r.querySelector("input").value=val||"";pmEl.querySelector(".pmo").appendChild(r);pmSync();
+  if(focus)r.querySelector("input").focus({preventScroll:true});
+}
+function pmBuild(){
+  pmEl=document.createElement("div");pmEl.className="pmod";pmEl.hidden=true;
+  pmEl.innerHTML='<div class="pbox" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="pmh"><span class="pmic"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3 id="pmT">Creează un sondaj</h3><p>Colegii din staff votează direct în chat.</p></div></div>'+
+   '<label class="pml" for="pmQ">Întrebare</label><input id="pmQ" maxlength="140" placeholder="Ex: Când facem ședința de staff?" autocomplete="off" spellcheck="false">'+
+   '<label class="pml">Variante de răspuns</label><div class="pmo"></div>'+
+   '<button type="button" class="pmadd" id="pmAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adaugă o variantă</button>'+
+   '<div class="pmsw"><span><b>Răspunsuri multiple</b><small>Se pot alege mai multe variante</small></span><button type="button" class="swt" id="pmM" role="switch" aria-checked="false" aria-label="Răspunsuri multiple"><i></i></button></div>'+
+   '<div class="pmf"><button type="button" id="pmC">Anulează</button><button type="button" class="p" id="pmS">Trimite sondajul</button></div></div>';
+  document.body.appendChild(pmEl);
+  pmEl.addEventListener("mousedown",function(e){if(e.target===pmEl)pmClose()});
+  pmEl.querySelector("#pmAdd").onclick=function(){pmAddRow("",true)};
+  pmEl.querySelector(".pmo").addEventListener("click",function(e){
+    var x=e.target.closest(".pmx");if(!x)return;var r=x.closest(".pmr");if(pmRows().length<=2)return;
+    var nx=r.nextElementSibling,pv=r.previousElementSibling;r.classList.add("rm");pmSync();
+    setTimeout(function(){r.remove()},290);
+    var f=(nx&&!nx.classList.contains("rm")?nx:pv);if(f)f.querySelector("input").focus({preventScroll:true});
+  });
+  pmEl.querySelector(".pmo").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;e.preventDefault();
+    var r=e.target.closest(".pmr"),nx=r.nextElementSibling;
+    if(nx&&!nx.classList.contains("rm"))nx.querySelector("input").focus();
+    else if(pmRows().length<8&&e.target.value.trim())pmAddRow("",true);
+  });
+  pmEl.querySelector("#pmQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();pmRows()[0].querySelector("input").focus()}});
+  pmEl.querySelector("#pmM").onclick=function(){pmMulti=!pmMulti;this.setAttribute("aria-checked",pmMulti?"true":"false")};
+  pmEl.querySelector("#pmC").onclick=pmClose;
+  pmEl.querySelector("#pmS").onclick=pmSend;
+}
+function pmOpen(){
+  if(!pmEl)pmBuild();
+  pmEl.querySelector("#pmQ").value="";pmEl.querySelector(".pmo").innerHTML="";pmMulti=false;pmEl.querySelector("#pmM").setAttribute("aria-checked","false");
+  pmAddRow("");pmAddRow("");
+  pmEl.hidden=false;void pmEl.offsetWidth;pmEl.classList.add("on");
+  setTimeout(function(){pmEl.querySelector("#pmQ").focus({preventScroll:true})},280);
+}
+function pmClose(){if(!pmEl)return;pmEl.classList.remove("on");setTimeout(function(){if(!pmEl.classList.contains("on"))pmEl.hidden=true},520)}
+function pmSend(){
+  var q=pmEl.querySelector("#pmQ"),rows=[].slice.call(pmRows()),
+      o=rows.map(function(r){return r.querySelector("input").value.trim()}).filter(Boolean);
+  if(!q.value.trim()){shk(q);q.focus();return}
+  if(o.length<2){
+    var emp=rows.filter(function(r){return!r.querySelector("input").value.trim()});
+    emp.forEach(shk);(emp[0]||rows[0]).querySelector("input").focus();toast("Adaugă cel puțin două variante.",true);return;
+  }
+  var low=o.map(function(x){return x.toLowerCase()});
+  if(low.some(function(x,i){return low.indexOf(x)!==i})){toast("Variantele trebuie să fie diferite.",true);return}
+  if(!ME||!window.chatSend)return;
+  var text=q.value.trim();pmClose();send(text,{poll:{q:text,o:o,multi:pmMulti}});
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pmEl&&pmEl.classList.contains("on"))pmClose()});
+$("chF").onsubmit=function(e){
+  e.preventDefault();var i=$("chT"),t=i.value.trim();
+  if(!window.chatSend||!ME)return;
+  if(attBusy)return;
+  if(!t&&!att)return;
+  i.value="";var x=att;if(x)clearAtt();send(t,x||{});
 };
 $("tabs").addEventListener("click",function(e){if(e.target.closest('[data-tab="chat"]')){[].forEach.call(box.querySelectorAll(".msg"),function(x){x.style.animation=""});requestAnimationFrame(down)}});
 })();
@@ -2001,7 +2314,15 @@ async function start() {
         if (generation !== current) return;
         window.chatData(snapshot.docs.map(entry => {
           const d = entry.data({serverTimestamps:"estimate"});
-          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text),t:d.t?.toMillis() ?? Date.now()};
+          const img = typeof d.img === "string" && /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(d.img) ? d.img : "";
+          const poll = d.poll && typeof d.poll.q === "string" && Array.isArray(d.poll.o) && d.poll.o.length >= 2
+            ? {q:d.poll.q.slice(0,140),o:d.poll.o.slice(0,10).map(x => String(x).slice(0,80)),multi:d.poll.multi === true} : null;
+          const votes = {};
+          if (poll && d.votes && typeof d.votes === "object") Object.keys(d.votes).forEach(k => {
+            const a = d.votes[k];
+            if (Array.isArray(a)) votes[k] = [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < poll.o.length))].slice(0, poll.multi ? 10 : 1);
+          });
+          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text ?? ""),t:d.t?.toMillis() ?? Date.now(),img,w:Number(d.w) || 0,h:Number(d.h) || 0,poll,votes};
         }).reverse());
       }, () => toast("Chatul nu s-a încărcat. Verifică regulile Firestore.",true)));
       stopListeners.push(api.onSnapshot(failures, snapshot => {
@@ -2030,9 +2351,17 @@ window.chatDel = async id => {
   await api.deleteDoc(api.doc(store,"chatMessages",id));
 };
 window.chatNewId = () => api.doc(api.collection(store,"chatMessages")).id;
-window.chatSend = async (text,id) => {
+window.chatSend = async (text,id,extra) => {
   if (!ready || !ME) throw new Error("locked");
-  await api.setDoc(api.doc(store,"chatMessages",id),{uid:auth.currentUser.uid,name:ME.dn || "Membru",role:ME.r,text:text.slice(0,1000),t:api.serverTimestamp()});
+  const data = {uid:auth.currentUser.uid,name:ME.dn || "Membru",role:ME.r,text:text.slice(0,1000),t:api.serverTimestamp()};
+  if (extra && extra.img) { data.img = extra.img; data.w = extra.w | 0; data.h = extra.h | 0; }
+  if (extra && extra.poll) { data.poll = {q:String(extra.poll.q).slice(0,140),o:extra.poll.o.slice(0,10).map(x => String(x).slice(0,80)),multi:extra.poll.multi === true}; data.votes = {}; }
+  await api.setDoc(api.doc(store,"chatMessages",id),data);
+};
+window.chatUid = () => auth?.currentUser?.uid || "";
+window.chatVote = async (id,choice) => {
+  if (!ready || !ME) throw new Error("locked");
+  await api.updateDoc(api.doc(store,"chatMessages",id),new api.FieldPath("votes",auth.currentUser.uid),choice);
 };
 
 syncPanel = function(){
