@@ -895,6 +895,40 @@ html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
 .mcard:hover .mico[alt="Administrator"]{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,200,40,.85))}
 .mcard:hover .mico[alt="Moderator"]{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(90,169,255,.85))}
 @media (max-width:420px){.mcard{padding-right:64px}.mcard .mico{width:38px;right:12px}}
+
+html[data-tab=chat] .top,html[data-tab=chat] .ft{display:none}
+html[data-tab=chat] .wrap{max-width:none;padding-top:5dvh;padding-bottom:5dvh}
+.ch{display:flex;flex-direction:column;height:90dvh;width:94%;margin:auto;overflow:hidden;border-radius:28px;background:rgba(12,18,15,.82);border:1px solid var(--bd);backdrop-filter:blur(14px);box-shadow:0 24px 70px #0008;animation:chIn .6s var(--ease) both}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.chh h2{margin:0;font-size:21px}
+.ch input,.ch select{font:inherit;font-size:14px;color:var(--tx);color-scheme:dark;background:#0006;border:1px solid var(--bd);border-radius:14px;padding:10px 14px;min-width:0;transition:border-color .3s,box-shadow .3s}
+.ch input:focus,.ch select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #34b37440}
+#chQ{width:min(280px,45vw)}
+.chf{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:.45s var(--ease)}
+.chf>div{overflow:hidden;display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
+.ch.s .chf{grid-template-rows:1fr;opacity:1;visibility:visible}.ch.s .chf>div{padding-block:10px}
+.chb{flex:1;display:flex;min-height:0;position:relative}
+.chm{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{align-self:flex-start;max-width:min(72%,620px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;animation:msgL .5s var(--spring) both;animation-delay:calc(var(--i,0)*45ms)}
+.msg.me{align-self:flex-end;align-items:flex-end;animation-name:msgR}
+.mh2{display:flex;align-items:center;gap:8px;font-size:13px}.mh2 img{width:28px;height:32px;object-fit:contain}.mh2 time{color:var(--mut);font-size:11px}
+.bub{padding:11px 15px;border-radius:20px;background:#ffffff14;border:1px solid var(--bd);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.me .bub{background:linear-gradient(135deg,#2a9d66,#1c7449);color:#fff}
+.msg.hit .bub{animation:hit 1.6s var(--ease)}
+.chr{width:0;opacity:0;visibility:hidden;overflow:hidden;background:#0004;transition:.45s var(--ease)}
+.ch.s .chr{width:300px;opacity:1;visibility:visible;border-left:1px solid var(--bd)}
+.chl{width:300px;height:100%;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;align-content:start}
+.res{flex:none;text-align:left;border:1px solid var(--bd);background:#ffffff0d;color:var(--tx);border-radius:14px;padding:10px;animation:msgR .4s var(--ease) both;animation-delay:calc(var(--i)*30ms);transition:transform .3s var(--spring)}
+.res:hover{transform:translateX(-4px)}.res small{display:block;color:var(--mut)}
+.chw{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--bd)}
+#chT{flex:1;border-radius:22px;padding:13px 18px}
+.chw button{border-radius:22px;padding:0 22px;transition:transform .3s var(--spring)}.chw button:hover{transform:scale(1.05)}.chw button:active{transform:scale(.92)}
+@keyframes chIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes msgL{from{opacity:0;transform:translate(-24px,12px) scale(.94)}}
+@keyframes msgR{from{opacity:0;transform:translate(24px,12px) scale(.94)}}
+@keyframes hit{30%{box-shadow:0 0 0 6px #7be0a899;transform:scale(1.04)}}
+@media(max-width:800px){.chh{flex-wrap:wrap}#chQ{width:100%}.msg{max-width:90%}.ch{width:100%}.ch.s .chr{position:absolute;inset:0 0 0 auto;width:min(300px,100%);background:#0c100ef7}}
+@media(prefers-reduced-motion:reduce){.ch,.ch *{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("locked","boot");setTimeout(function(){document.documentElement.classList.remove("boot")},8000)</script>
 </head>
@@ -922,6 +956,7 @@ html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
   <nav class="tabs" id="tabs"><span class="ind"></span>
     <button data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Prezentare</span></button>
     <button data-tab="helpers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.8 4.5 4.5"/></svg><span>Helperi</span></button>
+    <button data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span>Chat</span></button>
     <button data-tab="logs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Loguri</span></button>
     <button data-tab="members"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.5-1.6 1.8-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg><span>Membrii</span></button>
   </nav>
@@ -955,6 +990,21 @@ html[data-tab="logs"] .ft,html[data-tab="dash"] .ft{display:none}
       <thead><tr><th data-k="name">Helper ↕</th><th data-k="id">ID ↕</th><th data-k="bp">Ban Perm ↕</th><th data-k="bt">Ban Temp ↕</th><th data-k="av">Avertismente ↕</th><th data-k="tot">Total ↕</th><th></th><th class="adm"></th></tr></thead>
       <tbody id="tb"></tbody>
     </table></div>
+  </section>
+
+  <section class="sec" id="t-chat" hidden>
+    <div class="ch" id="ch">
+      <div class="chh"><h2>Chat Staff</h2><input id="chQ" placeholder="Caută în chat  (Ctrl+F)" autocomplete="off"></div>
+      <div class="chf"><div>
+        <select id="fU" aria-label="Utilizator"></select>
+        <select id="fR" aria-label="Grad"><option value="">Orice grad</option><option>Administrator</option><option>Moderator</option></select>
+        <select id="fC" aria-label="Conține"><option value="">Orice conținut</option><option value="link">Linkuri</option><option value="num">Numere / ID-uri</option><option value="q">Întrebări</option></select>
+        <select id="fD" aria-label="Perioadă"><option value="">Oricând</option><option value="1">Azi</option><option value="7">Ultimele 7 zile</option><option value="30">Ultimele 30 de zile</option></select>
+        <button type="button" id="fX">Închide</button>
+      </div></div>
+      <div class="chb"><div class="chm" id="chM" aria-live="polite"></div><aside class="chr"><div class="chl" id="chL"></div></aside></div>
+      <form class="chw" id="chF"><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button></form>
+    </div>
   </section>
 
   <section class="sec" id="t-logs" hidden>
@@ -1135,7 +1185,7 @@ function go(t){
   if(t==="dash"&&!isAdm())t="home";
   tab=t;
   document.documentElement.setAttribute("data-tab",t);
-  var TT={home:"Prezentare helperi",helpers:"Helperi",logs:"Loguri",members:"Membrii"};
+  var TT={home:"Prezentare helperi",helpers:"Helperi",logs:"Loguri",members:"Membrii",chat:"Chat Staff"};
   var h1=document.querySelector(".top h1");if(h1&&h1.firstChild)h1.firstChild.nodeValue=(TT[t]||"Evidență Helperi")+" ";
   document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t)});
   $("dashb").classList.toggle("on",t==="dash");
@@ -1508,6 +1558,58 @@ addEventListener("resize",ind);addEventListener("load",ind);
 if(D.fonts&&D.fonts.ready)D.fonts.ready.then(ind);
 })();
 </script>
+<script>
+(function(){
+var all=[],box=$("chM"),ch=$("ch");
+function when(t){return new Date(t).toLocaleString("ro-RO",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function down(){box.scrollTop=box.scrollHeight}
+window.chatData=function(list){
+  var near=box.scrollHeight-box.scrollTop-box.clientHeight<120,ids={},have={},n=0;
+  list.forEach(function(m){ids[m.id]=1});
+  [].slice.call(box.querySelectorAll(".msg")).forEach(function(e){if(ids[e.dataset.id])have[e.dataset.id]=1;else e.remove()});
+  var fresh=list.filter(function(m){return !have[m.id]});
+  fresh.forEach(function(m,k){
+    var e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
+    e.style.setProperty("--i",Math.max(0,k-(fresh.length-12)));
+    e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b><time>'+when(m.t)+'</time></div><div class="bub">'+esc(m.text)+'</div>';
+    box.appendChild(e);
+  });
+  all=list;
+  var u=$("fU"),cur=u.value,names=Array.from(new Set(list.map(function(m){return m.name})));
+  u.innerHTML='<option value="">Oricine</option>'+names.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");u.value=cur;
+  if(fresh.length&&(near||fresh[fresh.length-1].mine))down();
+  if(ch.classList.contains("s"))find();
+};
+function find(){
+  var q=$("chQ").value.trim().toLowerCase(),u=$("fU").value,r=$("fR").value,c=$("fC").value,d=+$("fD").value;
+  var from=d?new Date().setHours(0,0,0,0)-(d-1)*864e5:0,re={link:/https?:\/\//i,num:/\d/,q:/\?/}[c];
+  var out=all.filter(function(m){return(!q||m.text.toLowerCase().indexOf(q)>-1)&&(!u||m.name===u)&&(!r||m.role===r)&&(!re||re.test(m.text))&&m.t>=from}).reverse();
+  $("chL").innerHTML=(q||u||r||c||d)?'<b>Rezultate: '+out.length+'</b>'+out.map(function(m,i){return '<button type="button" class="res" style="--i:'+Math.min(i,15)+'" data-id="'+esc(m.id)+'"><small>'+esc(m.name)+' · '+when(m.t)+'</small>'+esc(m.text.slice(0,140))+'</button>'}).join(""):'<small>Scrie un cuvânt sau alege un filtru.</small>';
+}
+function open(){if(!ch.classList.contains("s")){ch.classList.add("s");find()}}
+function close(){ch.classList.remove("s");$("chQ").value="";["fU","fR","fC","fD"].forEach(function(i){$(i).value=""});$("chQ").blur()}
+$("chQ").addEventListener("focus",open);$("chQ").addEventListener("input",function(){open();find()});
+["fU","fR","fC","fD"].forEach(function(i){$(i).addEventListener("change",find)});
+$("fX").onclick=close;
+document.addEventListener("keydown",function(e){
+  if($("t-chat").hidden||document.documentElement.classList.contains("locked"))return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();open();$("chQ").focus()}
+  else if(e.key==="Escape"&&ch.classList.contains("s"))close();
+});
+$("chL").onclick=function(e){
+  var b=e.target.closest(".res");if(!b)return;
+  var m=box.querySelector('[data-id="'+CSS.escape(b.dataset.id)+'"]');if(!m)return;
+  if(innerWidth<=800)close();
+  m.scrollIntoView({block:"center",behavior:"smooth"});
+  m.style.animation="none";m.classList.remove("hit");void m.offsetWidth;m.classList.add("hit");
+};
+$("chF").onsubmit=function(e){
+  e.preventDefault();var i=$("chT"),t=i.value.trim();if(!t||!window.chatSend)return;
+  i.value="";window.chatSend(t).catch(function(){if(!i.value)i.value=t;toast("Mesajul nu s-a trimis.",true)});
+};
+$("tabs").addEventListener("click",function(e){if(e.target.closest('[data-tab="chat"]'))requestAnimationFrame(down)});
+})();
+</script>
 <script src="./firebase-config.js"></script>
 <script type="module">
 const form = $("lgForm");
@@ -1551,6 +1653,8 @@ function lock() {
   saving = false;
   revision = null;
   ME = null;
+  window.chatData([]);
+  $("chT").value = "";
   checkedRevision = undefined;
   DB = {helpers:[],logs:[],accounts:[]};
   document.documentElement.classList.add("locked");
@@ -1744,6 +1848,14 @@ async function start() {
         checkAccounts();
       }, cause => deny(message(cause, "Firestore"))));
       const failures = api.query(api.collection(store,"loginFailures"),api.orderBy("t","desc"),api.limit(200));
+      const chat = api.query(api.collection(store,"chatMessages"),api.orderBy("t","desc"),api.limit(300));
+      stopListeners.push(api.onSnapshot(chat, snapshot => {
+        if (generation !== current) return;
+        window.chatData(snapshot.docs.map(entry => {
+          const d = entry.data({serverTimestamps:"estimate"});
+          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text),t:d.t?.toMillis() ?? Date.now()};
+        }).reverse());
+      }, () => toast("Chatul nu s-a încărcat. Verifică regulile Firestore.",true)));
       stopListeners.push(api.onSnapshot(failures, snapshot => {
         if (generation !== current) return;
         DB.fails = snapshot.docs.map(entry => {
@@ -1764,6 +1876,11 @@ async function start() {
     }, cause => deny(message(cause, "Firestore"))));
   });
 }
+
+window.chatSend = async text => {
+  if (!ready || !ME) throw new Error("locked");
+  await api.addDoc(api.collection(store,"chatMessages"),{uid:auth.currentUser.uid,name:ME.dn || "Membru",role:ME.r,text:text.slice(0,1000),t:api.serverTimestamp()});
+};
 
 syncPanel = function(){
   if (!ready || !ME || saving) return;
