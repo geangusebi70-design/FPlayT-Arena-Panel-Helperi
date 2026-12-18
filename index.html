@@ -1057,6 +1057,29 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
 .tgi .tn b.rcM,.tgi .tn small.rcM,.mt.rcM{color:#7bbcff}
 .mt.rcA{background:rgba(255,200,40,.18)}
 .mt.rcM{background:rgba(90,169,255,.18)}
+
+/* ===== chat: emoji ===== */
+.chw .emb{flex:none;width:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--tx);transition:transform .4s var(--spring),background .3s,border-color .3s,box-shadow .3s}
+.chw .emb:hover{transform:scale(1.08);background:rgba(52,179,116,.22);border-color:rgba(123,224,168,.55)}
+.chw .emb:active{transform:scale(.92)}
+.chw .emb.on{background:rgba(52,179,116,.28);border-color:rgba(123,224,168,.7);box-shadow:0 0 0 4px rgba(52,179,116,.16);color:#7be0a8}
+.emb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.emp{position:fixed;z-index:58;width:min(352px,calc(100vw - 20px));height:min(400px,62vh);padding:0;display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation-name:fpInUp}
+.emp[hidden]{display:none}
+html.locked .emp{display:none}
+.emt{display:flex;gap:2px;flex:none;padding:8px 8px 6px;border-bottom:1px solid rgba(255,255,255,.1);overflow-x:auto;scrollbar-width:none}
+.emt::-webkit-scrollbar{display:none}
+.emp .emtab{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:11px;background:transparent;display:grid;place-items:center;font-size:19px;line-height:1;opacity:.62;filter:grayscale(.55);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emp .emtab:hover{background:rgba(255,255,255,.1);opacity:1;filter:none}
+.emp .emtab.on{background:rgba(52,179,116,.26);opacity:1;filter:none}
+.emtab[hidden],.emc[hidden]{display:none}
+.ems{position:relative;flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px;scrollbar-width:thin}
+.emh{position:sticky;top:0;z-index:1;padding:10px 4px 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:rgba(15,22,18,.97)}
+.emg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.emo{display:grid;place-items:center;aspect-ratio:1;font-style:normal;font-size:23px;line-height:1;border-radius:10px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s,transform .25s var(--spring);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emo:hover{background:rgba(255,255,255,.13);transform:scale(1.18)}
+.emo:active{transform:scale(.9)}
+@media(max-width:420px){.emg{grid-template-columns:repeat(7,1fr)}}
 .ni.mn{cursor:pointer;background:rgba(255,196,87,.09)}
 .ni.mn:hover{background:rgba(255,196,87,.17)}
 .ni.mn .nav{background:rgba(255,196,87,.18);color:#ffc457;border-color:rgba(255,196,87,.4)}
@@ -1233,7 +1256,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
       <div class="chb"><div class="chm" id="chM" aria-live="polite"></div><aside class="chr"><div class="chl" id="chL"></div></aside></div>
       <div class="chAtt" id="chAtt"><div class="chAi" id="chAi"></div></div>
       <div class="chRp" id="chRp"><div class="chRi" id="chRi"></div></div>
-      <form class="chw" id="chF"><div class="plw" id="plW"><button type="button" class="plus" id="plB" aria-label="Adaugă" aria-haspopup="menu" aria-expanded="false" aria-controls="plM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pmenu" id="plM" role="menu" aria-label="Adaugă în chat"><button type="button" class="pmi" role="menuitem" data-a="file" style="--i:0"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span><b>Încarcă un fișier</b><small>Poze din calculator sau telefon</small></span></button><button type="button" class="pmi" role="menuitem" data-a="poll" style="--i:1"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Creează un sondaj</b><small>Întreabă staff-ul și strânge voturi</small></span></button></div></div><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button><input type="file" id="chFile" accept="image/*" hidden></form>
+      <form class="chw" id="chF"><div class="plw" id="plW"><button type="button" class="plus" id="plB" aria-label="Adaugă" aria-haspopup="menu" aria-expanded="false" aria-controls="plM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pmenu" id="plM" role="menu" aria-label="Adaugă în chat"><button type="button" class="pmi" role="menuitem" data-a="file" style="--i:0"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span><b>Încarcă un fișier</b><small>Poze din calculator sau telefon</small></span></button><button type="button" class="pmi" role="menuitem" data-a="poll" style="--i:1"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Creează un sondaj</b><small>Întreabă staff-ul și strânge voturi</small></span></button></div></div><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button type="button" class="emb" id="emB" aria-label="Emoji" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/></svg></button><button class="p">Trimite</button><input type="file" id="chFile" accept="image/*" hidden></form>
     </div>
   </section>
 
@@ -2057,7 +2080,7 @@ function mList(){var r=mrGet();return all.filter(function(m){return tagsMe(m)&&!
 window.chatMentions=function(){var me=window.chatUid();return mList().slice().reverse().map(function(m){
   return{id:m.id,name:m.name,text:m.text||"Poză",t:m.t,viaRole:m.tags.indexOf(me)<0}})};
 window.chatGoto=function(id){jump(id)};
-function mReset(){mr=null;mrFor=null;mKnown={};mInit=false;tgClose();if(window.notifTick)notifTick()}
+function mReset(){mr=null;mrFor=null;mKnown={};mInit=false;tgClose();if(typeof emClose==="function")emClose();if(window.notifTick)notifTick()}
 function mentionsSync(){
   var fresh=[];
   mList().forEach(function(m){if(!mKnown[m.id]){mKnown[m.id]=1;if(mInit)fresh.push(m)}});
@@ -2079,6 +2102,70 @@ function scan(){
     if(r.height>0&&vis>=Math.min(r.height*.6,120)){if(!el._v)el._v=now;else if(now-el._v>=500)markRead(el.dataset.id)}
     else el._v=0})}
 setInterval(function(){scan();rehl()},600);
+/* ===== emoji ===== */
+var EMO=[["Fețe și emoții","😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 🫠 😉 😊 😇 🥰 😍 🤩 😘 😗 ☺️ 😚 😙 🥲 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🫢 🫣 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 🫥 😶‍🌫️ 😏 😒 🙄 😬 😮‍💨 🤥 🫨 🙂‍↔️ 🙂‍↕️ 😌 😔 😪 🤤 😴 🫩 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 😵‍💫 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 🫤 😟 🙁 ☹️ 😮 😯 😲 😳 🫪 🥺 🥹 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👹 👺 👻 👽 👾 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊 💌 💘 💝 💖 💗 💓 💞 💕 💟 ❣️ 💔 ❤️‍🔥 ❤️‍🩹 ❤️ 🩷 🧡 💛 💚 💙 🩵 💜 🤎 🖤 🩶 🤍 💋 💯 💢 🫯 💥 💫 💦 💨 🕳️ 💬 👁️‍🗨️ 🗨️ 🗯️ 💭 💤"],["Oameni","👋 🤚 🖐️ ✋ 🖖 🫱 🫲 🫳 🫴 🫷 🫸 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🫀 🫁 🦷 🦴 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 🧔‍♂️ 🧔‍♀️ 👨‍🦰 👨‍🦱 👨‍🦳 👨‍🦲 👩 👩‍🦰 🧑‍🦰 👩‍🦱 🧑‍🦱 👩‍🦳 🧑‍🦳 👩‍🦲 🧑‍🦲 👱‍♀️ 👱‍♂️ 🧓 👴 👵 🙍 🙍‍♂️ 🙍‍♀️ 🙎 🙎‍♂️ 🙎‍♀️ 🙅 🙅‍♂️ 🙅‍♀️ 🙆 🙆‍♂️ 🙆‍♀️ 💁 💁‍♂️ 💁‍♀️ 🙋 🙋‍♂️ 🙋‍♀️ 🧏 🧏‍♂️ 🧏‍♀️ 🙇 🙇‍♂️ 🙇‍♀️ 🤦 🤦‍♂️ 🤦‍♀️ 🤷 🤷‍♂️ 🤷‍♀️ 🧑‍⚕️ 👨‍⚕️ 👩‍⚕️ 🧑‍🎓 👨‍🎓 👩‍🎓 🧑‍🏫 👨‍🏫 👩‍🏫 🧑‍⚖️ 👨‍⚖️ 👩‍⚖️ 🧑‍🌾 👨‍🌾 👩‍🌾 🧑‍🍳 👨‍🍳 👩‍🍳 🧑‍🔧 👨‍🔧 👩‍🔧 🧑‍🏭 👨‍🏭 👩‍🏭 🧑‍💼 👨‍💼 👩‍💼 🧑‍🔬 👨‍🔬 👩‍🔬 🧑‍💻 👨‍💻 👩‍💻 🧑‍🎤 👨‍🎤 👩‍🎤 🧑‍🎨 👨‍🎨 👩‍🎨 🧑‍✈️ 👨‍✈️ 👩‍✈️ 🧑‍🚀 👨‍🚀 👩‍🚀 🧑‍🚒 👨‍🚒 👩‍🚒 👮 👮‍♂️ 👮‍♀️ 🕵️ 🕵️‍♂️ 🕵️‍♀️ 💂 💂‍♂️ 💂‍♀️ 🥷 👷 👷‍♂️ 👷‍♀️ 🫅 🤴 👸 👳 👳‍♂️ 👳‍♀️ 👲 🧕 🤵 🤵‍♂️ 🤵‍♀️ 👰 👰‍♂️ 👰‍♀️ 🤰 🫃 🫄 🤱 👩‍🍼 👨‍🍼 🧑‍🍼 👼 🎅 🤶 🧑‍🎄 🦸 🦸‍♂️ 🦸‍♀️ 🦹 🦹‍♂️ 🦹‍♀️ 🧙 🧙‍♂️ 🧙‍♀️ 🧚 🧚‍♂️ 🧚‍♀️ 🧛 🧛‍♂️ 🧛‍♀️ 🧜 🧜‍♂️ 🧜‍♀️ 🧝 🧝‍♂️ 🧝‍♀️ 🧞 🧞‍♂️ 🧞‍♀️ 🧟 🧟‍♂️ 🧟‍♀️ 🧌 🫈 💆 💆‍♂️ 💆‍♀️ 💇 💇‍♂️ 💇‍♀️ 🚶 🚶‍♂️ 🚶‍♀️ 🚶‍➡️ 🚶‍♀️‍➡️ 🚶‍♂️‍➡️ 🧍 🧍‍♂️ 🧍‍♀️ 🧎 🧎‍♂️ 🧎‍♀️ 🧎‍➡️ 🧎‍♀️‍➡️ 🧎‍♂️‍➡️ 🧑‍🦯 🧑‍🦯‍➡️ 👨‍🦯 👨‍🦯‍➡️ 👩‍🦯 👩‍🦯‍➡️ 🧑‍🦼 🧑‍🦼‍➡️ 👨‍🦼 👨‍🦼‍➡️ 👩‍🦼 👩‍🦼‍➡️ 🧑‍🦽 🧑‍🦽‍➡️ 👨‍🦽 👨‍🦽‍➡️ 👩‍🦽 👩‍🦽‍➡️ 🏃 🏃‍♂️ 🏃‍♀️ 🏃‍➡️ 🏃‍♀️‍➡️ 🏃‍♂️‍➡️ 🧑‍🩰 💃 🕺 🕴️ 👯 👯‍♂️ 👯‍♀️ 🧖 🧖‍♂️ 🧖‍♀️ 🧗 🧗‍♂️ 🧗‍♀️ 🤺 🏇 ⛷️ 🏂 🏌️ 🏌️‍♂️ 🏌️‍♀️ 🏄 🏄‍♂️ 🏄‍♀️ 🚣 🚣‍♂️ 🚣‍♀️ 🏊 🏊‍♂️ 🏊‍♀️ ⛹️ ⛹️‍♂️ ⛹️‍♀️ 🏋️ 🏋️‍♂️ 🏋️‍♀️ 🚴 🚴‍♂️ 🚴‍♀️ 🚵 🚵‍♂️ 🚵‍♀️ 🤸 🤸‍♂️ 🤸‍♀️ 🤼 🤼‍♂️ 🤼‍♀️ 🤽 🤽‍♂️ 🤽‍♀️ 🤾 🤾‍♂️ 🤾‍♀️ 🤹 🤹‍♂️ 🤹‍♀️ 🧘 🧘‍♂️ 🧘‍♀️ 🛀 🛌 🧑‍🤝‍🧑 👭 👫 👬 💏 👩‍❤️‍💋‍👨 👨‍❤️‍💋‍👨 👩‍❤️‍💋‍👩 💑 👩‍❤️‍👨 👨‍❤️‍👨 👩‍❤️‍👩 👨‍👩‍👦 👨‍👩‍👧 👨‍👩‍👧‍👦 👨‍👩‍👦‍👦 👨‍👩‍👧‍👧 👨‍👨‍👦 👨‍👨‍👧 👨‍👨‍👧‍👦 👨‍👨‍👦‍👦 👨‍👨‍👧‍👧 👩‍👩‍👦 👩‍👩‍👧 👩‍👩‍👧‍👦 👩‍👩‍👦‍👦 👩‍👩‍👧‍👧 👨‍👦 👨‍👦‍👦 👨‍👧 👨‍👧‍👦 👨‍👧‍👧 👩‍👦 👩‍👦‍👦 👩‍👧 👩‍👧‍👦 👩‍👧‍👧 🗣️ 👤 👥 🫂 👪 🧑‍🧑‍🧒 🧑‍🧑‍🧒‍🧒 🧑‍🧒 🧑‍🧒‍🧒 👣 🫆"],["Animale și natură","🐵 🐒 🦍 🦧 🐶 🐕 🦮 🐕‍🦺 🐩 🐺 🦊 🦝 🐱 🐈 🐈‍⬛ 🦁 🐯 🐅 🐆 🐴 🫎 🫏 🐎 🦄 🦓 🦌 🦬 🐮 🐂 🐃 🐄 🐷 🐖 🐗 🐽 🐏 🐑 🐐 🐪 🐫 🦙 🦒 🐘 🦣 🦏 🦛 🐭 🐁 🐀 🐹 🐰 🐇 🐿️ 🦫 🦔 🦇 🐻 🐻‍❄️ 🐨 🐼 🦥 🦦 🦨 🦘 🦡 🐾 🦃 🐔 🐓 🐣 🐤 🐥 🐦 🐧 🕊️ 🦅 🦆 🦢 🦉 🦤 🪶 🦩 🦚 🦜 🪽 🐦‍⬛ 🪿 🐦‍🔥 🐸 🐊 🐢 🦎 🐍 🐲 🐉 🦕 🦖 🐳 🐋 🐬 🫍 🦭 🐟 🐠 🐡 🦈 🐙 🐚 🪸 🪼 🦀 🦞 🦐 🦑 🦪 🐌 🦋 🐛 🐜 🐝 🪲 🐞 🦗 🪳 🕷️ 🕸️ 🦂 🦟 🪰 🪱 🦠 💐 🌸 💮 🪷 🏵️ 🌹 🥀 🌺 🌻 🌼 🌷 🪻 🌱 🪴 🌲 🌳 🌴 🌵 🌾 🌿 ☘️ 🍀 🍁 🍂 🍃 🪹 🪺 🍄 🪾"],["Mâncare și băutură","🍇 🍈 🍉 🍊 🍋 🍋‍🟩 🍌 🍍 🥭 🍎 🍏 🍐 🍑 🍒 🍓 🫐 🥝 🍅 🫒 🥥 🥑 🍆 🥔 🥕 🌽 🌶️ 🫑 🥒 🥬 🥦 🧄 🧅 🥜 🫘 🌰 🫚 🫛 🍄‍🟫 🫜 🍞 🥐 🥖 🫓 🥨 🥯 🥞 🧇 🧀 🍖 🍗 🥩 🥓 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🫔 🥙 🧆 🥚 🍳 🥘 🍲 🫕 🥣 🥗 🍿 🧈 🧂 🥫 🍱 🍘 🍙 🍚 🍛 🍜 🍝 🍠 🍢 🍣 🍤 🍥 🥮 🍡 🥟 🥠 🥡 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🥧 🍫 🍬 🍭 🍮 🍯 🍼 🥛 ☕ 🫖 🍵 🍶 🍾 🍷 🍸 🍹 🍺 🍻 🥂 🥃 🫗 🥤 🧋 🧃 🧉 🧊 🥢 🍽️ 🍴 🥄 🔪 🫙 🏺"],["Călătorii și locuri","🌍 🌎 🌏 🌐 🗺️ 🗾 🧭 🏔️ ⛰️ 🛘 🌋 🗻 🏕️ 🏖️ 🏜️ 🏝️ 🏞️ 🏟️ 🏛️ 🏗️ 🧱 🪨 🪵 🛖 🏘️ 🏚️ 🏠 🏡 🏢 🏣 🏤 🏥 🏦 🏨 🏩 🏪 🏫 🏬 🏭 🏯 🏰 💒 🗼 🗽 ⛪ 🕌 🛕 🕍 ⛩️ 🕋 ⛲ ⛺ 🌁 🌃 🏙️ 🌄 🌅 🌆 🌇 🌉 ♨️ 🎠 🛝 🎡 🎢 💈 🎪 🚂 🚃 🚄 🚅 🚆 🚇 🚈 🚉 🚊 🚝 🚞 🚋 🚌 🚍 🚎 🚐 🚑 🚒 🚓 🚔 🚕 🚖 🚗 🚘 🚙 🛻 🚚 🚛 🚜 🏎️ 🏍️ 🛵 🦽 🦼 🛺 🚲 🛴 🛹 🛼 🚏 🛣️ 🛤️ 🛢️ ⛽ 🛞 🚨 🚥 🚦 🛑 🚧 ⚓ 🛟 ⛵ 🛶 🚤 🛳️ ⛴️ 🛥️ 🚢 ✈️ 🛩️ 🛫 🛬 🪂 💺 🚁 🚟 🚠 🚡 🛰️ 🚀 🛸 🛎️ 🧳 ⌛ ⏳ ⌚ ⏰ ⏱️ ⏲️ 🕰️ 🕛 🕧 🕐 🕜 🕑 🕝 🕒 🕞 🕓 🕟 🕔 🕠 🕕 🕡 🕖 🕢 🕗 🕣 🕘 🕤 🕙 🕥 🕚 🕦 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘 🌙 🌚 🌛 🌜 🌡️ ☀️ 🌝 🌞 🪐 ⭐ 🌟 🌠 🌌 ☁️ ⛅ ⛈️ 🌤️ 🌥️ 🌦️ 🌧️ 🌨️ 🌩️ 🌪️ 🌫️ 🌬️ 🌀 🌈 🌂 ☂️ ☔ ⛱️ ⚡ ❄️ ☃️ ⛄ ☄️ 🔥 💧 🌊"],["Activități","🎃 🎄 🎆 🎇 🧨 ✨ 🎈 🎉 🎊 🎋 🎍 🎎 🎏 🎐 🎑 🧧 🎀 🎁 🎗️ 🎟️ 🎫 🎖️ 🏆 🏅 🥇 🥈 🥉 ⚽ ⚾ 🥎 🏀 🏐 🏈 🏉 🎾 🥏 🎳 🏏 🏑 🏒 🥍 🏓 🏸 🥊 🥋 🥅 ⛳ ⛸️ 🎣 🤿 🎽 🎿 🛷 🥌 🎯 🪀 🪁 🔫 🎱 🔮 🪄 🎮 🕹️ 🎰 🎲 🧩 🧸 🪅 🪩 🪆 ♠️ ♥️ ♦️ ♣️ ♟️ 🃏 🀄 🎴 🎭 🖼️ 🎨 🧵 🪡 🧶 🪢"],["Obiecte","👓 🕶️ 🥽 🥼 🦺 👔 👕 👖 🧣 🧤 🧥 🧦 👗 👘 🥻 🩱 🩲 🩳 👙 👚 🪭 👛 👜 👝 🛍️ 🎒 🩴 👞 👟 🥾 🥿 👠 👡 🩰 👢 🪮 👑 👒 🎩 🎓 🧢 🪖 ⛑️ 📿 💄 💍 💎 🔇 🔈 🔉 🔊 📢 📣 📯 🔔 🔕 🎼 🎵 🎶 🎙️ 🎚️ 🎛️ 🎤 🎧 📻 🎷 🎺 🪊 🪗 🎸 🎹 🎻 🪕 🥁 🪘 🪇 🪈 🪉 📱 📲 ☎️ 📞 📟 📠 🔋 🪫 🔌 💻 🖥️ 🖨️ ⌨️ 🖱️ 🖲️ 💽 💾 💿 📀 🧮 🎥 🎞️ 📽️ 🎬 📺 📷 📸 📹 📼 🔍 🔎 🕯️ 💡 🔦 🏮 🪔 📔 📕 📖 📗 📘 📙 📚 📓 📒 📃 📜 📄 📰 🗞️ 📑 🔖 🏷️ 🪙 💰 🪎 💴 💵 💶 💷 💸 💳 🧾 💹 ✉️ 📧 📨 📩 📤 📥 📦 📫 📪 📬 📭 📮 🗳️ ✏️ ✒️ 🖋️ 🖊️ 🖌️ 🖍️ 📝 💼 📁 📂 🗂️ 📅 📆 🗒️ 🗓️ 📇 📈 📉 📊 📋 📌 📍 📎 🖇️ 📏 📐 ✂️ 🗃️ 🗄️ 🗑️ 🔒 🔓 🔏 🔐 🔑 🗝️ 🔨 🪓 ⛏️ ⚒️ 🛠️ 🗡️ ⚔️ 💣 🪃 🏹 🛡️ 🪚 🔧 🪛 🔩 ⚙️ 🗜️ ⚖️ 🦯 🔗 ⛓️‍💥 ⛓️ 🪝 🧰 🧲 🪜 🪏 ⚗️ 🧪 🧫 🧬 🔬 🔭 📡 💉 🩸 💊 🩹 🩼 🩺 🩻 🚪 🛗 🪞 🪟 🛏️ 🛋️ 🪑 🚽 🪠 🚿 🛁 🪤 🪒 🧴 🧷 🧹 🧺 🧻 🪣 🧼 🫧 🪥 🧽 🧯 🛒 🚬 ⚰️ 🪦 ⚱️ 🧿 🪬 🗿 🪧 🪪"],["Simboluri","🏧 🚮 🚰 ♿ 🚹 🚺 🚻 🚼 🚾 🛂 🛃 🛄 🛅 ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 🛐 ⚛️ 🕉️ ✡️ ☸️ ☯️ ✝️ ☦️ ☪️ ☮️ 🕎 🔯 🪯 ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ 🔀 🔁 🔂 ▶️ ⏩ ⏭️ ⏯️ ◀️ ⏪ ⏮️ 🔼 ⏫ 🔽 ⏬ ⏸️ ⏹️ ⏺️ ⏏️ 🎦 🔅 🔆 📶 🛜 📳 📴 ♀️ ♂️ ⚧️ ✖️ ➕ ➖ ➗ 🟰 ♾️ ‼️ ⁉️ ❓ ❔ ❕ ❗ 〰️ 💱 💲 ⚕️ ♻️ ⚜️ 🔱 📛 🔰 ⭕ ✅ ☑️ ✔️ ❌ ❎ ➰ ➿ 〽️ ✳️ ✴️ ❇️ ©️ ®️ ™️ 🫟 #️⃣ *️⃣ 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔠 🔡 🔢 🔣 🔤 🅰️ 🆎 🅱️ 🆑 🆒 🆓 ℹ️ 🆔 Ⓜ️ 🆕 🆖 🅾️ 🆗 🅿️ 🆘 🆙 🆚 🈁 🈂️ 🈷️ 🈶 🈯 🉐 🈹 🈚 🈲 🉑 🈸 🈴 🈳 ㊗️ ㊙️ 🈺 🈵 🔴 🟠 🟡 🟢 🔵 🟣 🟤 ⚫ ⚪ 🟥 🟧 🟨 🟩 🟦 🟪 🟫 ⬛ ⬜ ◼️ ◻️ ◾ ◽ ▪️ ▫️ 🔶 🔷 🔸 🔹 🔺 🔻 💠 🔘 🔳 🔲"],["Steaguri","🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇦🇨 🇦🇩 🇦🇪 🇦🇫 🇦🇬 🇦🇮 🇦🇱 🇦🇲 🇦🇴 🇦🇶 🇦🇷 🇦🇸 🇦🇹 🇦🇺 🇦🇼 🇦🇽 🇦🇿 🇧🇦 🇧🇧 🇧🇩 🇧🇪 🇧🇫 🇧🇬 🇧🇭 🇧🇮 🇧🇯 🇧🇱 🇧🇲 🇧🇳 🇧🇴 🇧🇶 🇧🇷 🇧🇸 🇧🇹 🇧🇻 🇧🇼 🇧🇾 🇧🇿 🇨🇦 🇨🇨 🇨🇩 🇨🇫 🇨🇬 🇨🇭 🇨🇮 🇨🇰 🇨🇱 🇨🇲 🇨🇳 🇨🇴 🇨🇵 🇨🇶 🇨🇷 🇨🇺 🇨🇻 🇨🇼 🇨🇽 🇨🇾 🇨🇿 🇩🇪 🇩🇬 🇩🇯 🇩🇰 🇩🇲 🇩🇴 🇩🇿 🇪🇦 🇪🇨 🇪🇪 🇪🇬 🇪🇭 🇪🇷 🇪🇸 🇪🇹 🇪🇺 🇫🇮 🇫🇯 🇫🇰 🇫🇲 🇫🇴 🇫🇷 🇬🇦 🇬🇧 🇬🇩 🇬🇪 🇬🇫 🇬🇬 🇬🇭 🇬🇮 🇬🇱 🇬🇲 🇬🇳 🇬🇵 🇬🇶 🇬🇷 🇬🇸 🇬🇹 🇬🇺 🇬🇼 🇬🇾 🇭🇰 🇭🇲 🇭🇳 🇭🇷 🇭🇹 🇭🇺 🇮🇨 🇮🇩 🇮🇪 🇮🇱 🇮🇲 🇮🇳 🇮🇴 🇮🇶 🇮🇷 🇮🇸 🇮🇹 🇯🇪 🇯🇲 🇯🇴 🇯🇵 🇰🇪 🇰🇬 🇰🇭 🇰🇮 🇰🇲 🇰🇳 🇰🇵 🇰🇷 🇰🇼 🇰🇾 🇰🇿 🇱🇦 🇱🇧 🇱🇨 🇱🇮 🇱🇰 🇱🇷 🇱🇸 🇱🇹 🇱🇺 🇱🇻 🇱🇾 🇲🇦 🇲🇨 🇲🇩 🇲🇪 🇲🇫 🇲🇬 🇲🇭 🇲🇰 🇲🇱 🇲🇲 🇲🇳 🇲🇴 🇲🇵 🇲🇶 🇲🇷 🇲🇸 🇲🇹 🇲🇺 🇲🇻 🇲🇼 🇲🇽 🇲🇾 🇲🇿 🇳🇦 🇳🇨 🇳🇪 🇳🇫 🇳🇬 🇳🇮 🇳🇱 🇳🇴 🇳🇵 🇳🇷 🇳🇺 🇳🇿 🇴🇲 🇵🇦 🇵🇪 🇵🇫 🇵🇬 🇵🇭 🇵🇰 🇵🇱 🇵🇲 🇵🇳 🇵🇷 🇵🇸 🇵🇹 🇵🇼 🇵🇾 🇶🇦 🇷🇪 🇷🇴 🇷🇸 🇷🇺 🇷🇼 🇸🇦 🇸🇧 🇸🇨 🇸🇩 🇸🇪 🇸🇬 🇸🇭 🇸🇮 🇸🇯 🇸🇰 🇸🇱 🇸🇲 🇸🇳 🇸🇴 🇸🇷 🇸🇸 🇸🇹 🇸🇻 🇸🇽 🇸🇾 🇸🇿 🇹🇦 🇹🇨 🇹🇩 🇹🇫 🇹🇬 🇹🇭 🇹🇯 🇹🇰 🇹🇱 🇹🇲 🇹🇳 🇹🇴 🇹🇷 🇹🇹 🇹🇻 🇹🇼 🇹🇿 🇺🇦 🇺🇬 🇺🇲 🇺🇳 🇺🇸 🇺🇾 🇺🇿 🇻🇦 🇻🇨 🇻🇪 🇻🇬 🇻🇮 🇻🇳 🇻🇺 🇼🇫 🇼🇸 🇽🇰 🇾🇪 🇾🇹 🇿🇦 🇿🇲 🇿🇼 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🏴󠁧󠁢󠁷󠁬󠁳󠁿"]];
+var emB=$("emB"),emP=document.createElement("div"),emBuilt=false,emCtx=null,emBase=0,emTofu=0;
+emP.className="fpop emp";emP.id="emP";emP.hidden=true;emP.setAttribute("role","dialog");emP.setAttribute("aria-label","Emoji");
+emP.innerHTML='<div class="emt" id="emT"></div><div class="ems" id="emS"></div>';document.body.appendChild(emP);
+function emInit(){
+  try{emCtx=document.createElement("canvas").getContext("2d");
+    emCtx.font="32px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    emBase=emCtx.measureText("\u{1F600}").width;emTofu=emCtx.measureText("\u{10FFFF}").width}catch(x){emCtx=null}}
+function emOK(e){
+  if(!emCtx)return true;
+  try{var w=emCtx.measureText(e).width;
+    if(!(w>0)||w>emBase*1.6)return false;
+    if(Math.abs(emBase-emTofu)>.5&&Math.abs(w-emTofu)<.5&&e.length<=2)return false;
+    return true}catch(x){return true}}
+function emRec(){try{var a=JSON.parse(localStorage.getItem("fpt_emr")||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"}).slice(0,24):[]}catch(x){return[]}}
+function emSave(e){try{var a=emRec().filter(function(x){return x!==e});a.unshift(e);localStorage.setItem("fpt_emr",JSON.stringify(a.slice(0,24)))}catch(x){}}
+function emGrid(a){return a.map(function(e){return'<i class="emo">'+e+'</i>'}).join("")}
+function emBuild(){
+  emInit();emBuilt=true;
+  var cats=EMO.map(function(c){return[c[0],c[1].split(" ").filter(emOK)]}).filter(function(c){return c[1].length});
+  var tabs='<button type="button" class="emtab" data-c="0" title="Recente" hidden>\u{1F552}</button>',body='<div class="emc" data-c="0" hidden><div class="emh">Recente</div><div class="emg" id="emR"></div></div>';
+  cats.forEach(function(c,i){
+    tabs+='<button type="button" class="emtab" data-c="'+(i+1)+'" title="'+esc(c[0])+'">'+c[1][0]+'</button>';
+    body+='<div class="emc" data-c="'+(i+1)+'"><div class="emh">'+esc(c[0])+'</div><div class="emg">'+emGrid(c[1])+'</div></div>'});
+  $("emT").innerHTML=tabs;$("emS").innerHTML=body}
+function emRecent(){
+  var r=emRec(),sec=$("emS").querySelector('.emc[data-c="0"]'),tab=$("emT").querySelector('.emtab[data-c="0"]');
+  $("emR").innerHTML=emGrid(r);sec.hidden=!r.length;tab.hidden=!r.length}
+function emSpy(){
+  var st=$("emS").scrollTop+12,cur=null;
+  [].forEach.call($("emS").querySelectorAll(".emc"),function(c){if(!c.hidden&&c.offsetTop<=st)cur=c.dataset.c});
+  if(cur===null){var f=$("emS").querySelector(".emc:not([hidden])");cur=f&&f.dataset.c}
+  [].forEach.call($("emT").querySelectorAll(".emtab"),function(t){t.classList.toggle("on",t.dataset.c===cur)})}
+function emPlace(){
+  var r=emB.getBoundingClientRect(),w=emP.offsetWidth;
+  emP.style.left=Math.max(10,Math.min(r.right-w,innerWidth-w-10))+"px";
+  emP.style.bottom=(innerHeight-r.top+12)+"px";emP.style.top="auto"}
+function emOpen(){
+  if(!ME)return;if(!emBuilt)emBuild();
+  emRecent();emP.hidden=false;emPlace();$("emS").scrollTop=0;emSpy();
+  emB.setAttribute("aria-expanded","true");emB.classList.add("on")}
+function emClose(){
+  if(emP.hidden)return;emP.hidden=true;emB.setAttribute("aria-expanded","false");emB.classList.remove("on")}
+function emPick(e){
+  var i=$("chT"),v=i.value;
+  if(v.length+e.length>1000){toast("Mesajul a atins limita de caractere.",true);return}
+  var a=i.selectionStart==null?v.length:i.selectionStart,b=i.selectionEnd==null?a:i.selectionEnd;
+  i.value=v.slice(0,a)+e+v.slice(b);var p=a+e.length;
+  i.focus({preventScroll:true});i.setSelectionRange(p,p);
+  i.dispatchEvent(new Event("input",{bubbles:true}));
+  emSave(e)}
+emB.addEventListener("click",function(){emP.hidden?emOpen():emClose()});
+emP.addEventListener("mousedown",function(e){e.preventDefault()});
+emP.addEventListener("click",function(e){
+  var x=e.target.closest(".emo");if(x){emPick(x.textContent);return}
+  var t=e.target.closest(".emtab");if(!t)return;
+  var c=$("emS").querySelector('.emc[data-c="'+t.dataset.c+'"]');
+  if(c)$("emS").scrollTo({top:c.offsetTop,behavior:"smooth"})});
+$("emS").addEventListener("scroll",emSpy,{passive:true});
+document.addEventListener("pointerdown",function(e){if(!emP.hidden&&!e.target.closest("#emP,#emB"))emClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!emP.hidden){e.stopPropagation();emClose()}},true);
+window.addEventListener("resize",function(){if(!emP.hidden)emPlace()});
+$("tabs").addEventListener("click",emClose);
 /* ===== + meniu, poze, sondaje ===== */
 var att=null,attBusy=false,attTok=0,CHKP='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function imgStyle(m){var w=+m.w,h=+m.h;if(!(w>0&&h>0))return"";var s=Math.min(1,420/w,380/h);return' style="width:'+Math.round(w*s)+'px;aspect-ratio:'+w+'/'+h+'"'}
