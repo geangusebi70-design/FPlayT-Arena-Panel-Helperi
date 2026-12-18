@@ -2194,7 +2194,6 @@ function pmBuild(){
    '<label class="pml" for="pmQ">Întrebare</label><input id="pmQ" maxlength="140" placeholder="Ex: Când facem ședința de staff?" autocomplete="off" spellcheck="false">'+
    '<label class="pml">Variante de răspuns</label><div class="pmo"></div>'+
    '<button type="button" class="pmadd" id="pmAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adaugă o variantă</button>'+
-   '<div class="pmsw"><span><b>Răspunsuri multiple</b><small>Se pot alege mai multe variante</small></span><button type="button" class="swt" id="pmM" role="switch" aria-checked="false" aria-label="Răspunsuri multiple"><i></i></button></div>'+
    '<div class="pmf"><button type="button" id="pmC">Anulează</button><button type="button" class="p" id="pmS">Trimite sondajul</button></div></div>';
   document.body.appendChild(pmEl);
   pmEl.addEventListener("mousedown",function(e){if(e.target===pmEl)pmClose()});
@@ -2212,13 +2211,12 @@ function pmBuild(){
     else if(pmRows().length<8&&e.target.value.trim())pmAddRow("",true);
   });
   pmEl.querySelector("#pmQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();pmRows()[0].querySelector("input").focus()}});
-  pmEl.querySelector("#pmM").onclick=function(){pmMulti=!pmMulti;this.setAttribute("aria-checked",pmMulti?"true":"false")};
   pmEl.querySelector("#pmC").onclick=pmClose;
   pmEl.querySelector("#pmS").onclick=pmSend;
 }
 function pmOpen(){
   if(!pmEl)pmBuild();
-  pmEl.querySelector("#pmQ").value="";pmEl.querySelector(".pmo").innerHTML="";pmMulti=false;pmEl.querySelector("#pmM").setAttribute("aria-checked","false");
+  pmEl.querySelector("#pmQ").value="";pmEl.querySelector(".pmo").innerHTML="";pmMulti=false;
   pmAddRow("");pmAddRow("");
   pmEl.hidden=false;void pmEl.offsetWidth;pmEl.classList.add("on");
   setTimeout(function(){pmEl.querySelector("#pmQ").focus({preventScroll:true})},280);
