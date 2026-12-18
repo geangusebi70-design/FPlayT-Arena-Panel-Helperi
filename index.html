@@ -1015,6 +1015,27 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
 @keyframes spinA{to{transform:rotate(360deg)}}
 @keyframes attIn{from{opacity:0;transform:translateY(10px) scale(.85)}}
 
+/* ===== chat: raspuns la mesaj ===== */
+.bw .rep{position:absolute;top:-12px;left:-12px;width:32px;height:32px;padding:0;display:grid;place-content:center;border-radius:11px;background:#10261b;border:1px solid rgba(123,224,168,.5);color:#7be0a8;opacity:0;visibility:hidden;transform:scale(.6);transition:.25s var(--spring)}
+.ch .me .rep{left:auto;right:-12px}
+.ch.sh .msg:hover .rep,.ch .rep:focus-visible{opacity:1;visibility:visible;transform:none}
+.ch .rep:hover{background:#17402b}
+.rep svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rq{display:block;max-width:270px;margin:0 0 8px;padding:6px 10px;border-left:3px solid #7be0a8;border-radius:8px;background:rgba(0,0,0,.24);cursor:pointer;font-size:12.5px;line-height:1.35;text-align:left;white-space:normal;transition:background .2s}
+.rq:hover{background:rgba(0,0,0,.34)}
+.rq b{display:block;color:#7be0a8;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq span{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imgb .rq{margin:2px 2px 8px}
+.chRp{display:grid;grid-template-rows:0fr;opacity:0;border-top:1px solid transparent;transition:grid-template-rows .4s var(--ease),opacity .3s var(--ease),border-color .3s}
+.chRp.on{grid-template-rows:1fr;opacity:1;border-top-color:var(--bd)}
+.chRi{overflow:hidden;min-height:0;padding:0 20px}
+.rbar{display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px 12px;border-left:3px solid #7be0a8;border-radius:10px;background:rgba(52,179,116,.12);animation:attIn .4s var(--spring) both}
+.rbar>svg{flex:none;width:20px;height:20px;fill:none;stroke:#7be0a8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rbar>span{flex:1;min-width:0}
+.rbar b,.rbar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbar b{font-size:13px;color:#7be0a8}.rbar small{color:var(--mut);font-size:12px;margin-top:1px}
+.chRi .rbx{flex:none;width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:12px}
+
 .ch .imgb{padding:6px;border-radius:20px}
 .cimg{display:block;max-width:100%;height:auto;border-radius:15px;cursor:zoom-in;background:rgba(0,0,0,.25);opacity:0;transition:opacity .5s var(--ease),filter .3s;-webkit-user-drag:none;user-select:none}
 .cimg.ld{opacity:1}.cimg:hover{filter:brightness(1.07)}
@@ -1185,6 +1206,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--tx);transition:background-c
       </div>
       <div class="chb"><div class="chm" id="chM" aria-live="polite"></div><aside class="chr"><div class="chl" id="chL"></div></aside></div>
       <div class="chAtt" id="chAtt"><div class="chAi" id="chAi"></div></div>
+      <div class="chRp" id="chRp"><div class="chRi" id="chRi"></div></div>
       <form class="chw" id="chF"><div class="plw" id="plW"><button type="button" class="plus" id="plB" aria-label="Adaugă" aria-haspopup="menu" aria-expanded="false" aria-controls="plM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pmenu" id="plM" role="menu" aria-label="Adaugă în chat"><button type="button" class="pmi" role="menuitem" data-a="file" style="--i:0"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span><b>Încarcă un fișier</b><small>Poze din calculator sau telefon</small></span></button><button type="button" class="pmi" role="menuitem" data-a="poll" style="--i:1"><span class="pmz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Creează un sondaj</b><small>Întreabă staff-ul și strânge voturi</small></span></button></div></div><input id="chT" maxlength="1000" placeholder="Scrie un mesaj…" autocomplete="off"><button class="p">Trimite</button><input type="file" id="chFile" accept="image/*" hidden></form>
     </div>
   </section>
@@ -1744,11 +1766,12 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(ind);
 (function(){
 var all=[],box=$("chM"),ch=$("ch");
 var TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+var REPLY='<svg viewBox="0 0 24 24"><path d="M9 8L4 13l5 5M4 13h9a7 7 0 0 1 7 7"/></svg>';
 function when(t){return new Date(t).toLocaleString("ro-RO",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function down(){box.scrollTop=box.scrollHeight}
 var srv=[],pend={};
 window.chatData=function(list){srv=list;paint()};
-window.chatReset=function(){pend={};srv=[];paint()};
+window.chatReset=function(){pend={};srv=[];paint();if(rep)clearRep()};
 function paint(){
   srv.forEach(function(m){delete pend[m.id]});
   var list=srv.concat(Object.keys(pend).map(function(k){return pend[k]}));
@@ -1763,7 +1786,7 @@ function paint(){
     if(!e){
       e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
       e.style.setProperty("--i",Math.max(0,12-(list.length-i)));
-      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw">'+bubHTML(m)+'<button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button></div><time>'+when(m.t)+'</time>';
+      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw">'+bubHTML(m)+'<button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button><button type="button" class="rep" aria-label="Răspunde">'+REPLY+'</button></div><time>'+when(m.t)+'</time>';
       box.insertBefore(e,next);
     }
     if(m.poll&&have[m.id])updPoll(e,m);
@@ -1792,14 +1815,14 @@ function fly(id){
 }
 function send(t,x){
   x=x||{};var id=window.chatNewId(),old=[].map.call(box.querySelectorAll(".msg"),function(e){return[e,e.getBoundingClientRect().top]});
-  pend[id]={id:id,mine:true,name:ME.dn||"Membru",role:ME.r,text:t,t:Date.now(),img:x.img||"",w:x.w||0,h:x.h||0,poll:x.poll||null,votes:{}};
+  pend[id]={id:id,mine:true,name:ME.dn||"Membru",role:ME.r,text:t,t:Date.now(),img:x.img||"",w:x.w||0,h:x.h||0,poll:x.poll||null,votes:{},reply:x.reply||null};
   paint();
   var el=box.querySelector('[data-id="'+id+'"]');el.style.animation="none";
   box.style.scrollBehavior="auto";down();box.style.scrollBehavior="";
   old.forEach(function(o){var d=o[1]-o[0].getBoundingClientRect().top;if(d){o[0].style.animation="none";o[0].animate([{translate:"0 "+d+"px"},{translate:"0 0"}],{duration:550,easing:"cubic-bezier(.16,1,.3,1)"})}});
   fly(id);
   window.chatSend(t,id,x).catch(function(){
-    delete pend[id];paint();if(t&&!$("chT").value)$("chT").value=t;if(x.img&&!att){att=x;showAtt()}toast(x.poll?"Sondajul nu s-a trimis.":"Mesajul nu s-a trimis.",true);
+    delete pend[id];paint();if(t&&!$("chT").value)$("chT").value=t;if(x.img&&!att){att=x;showAtt()}if(x.reply&&!rep)setRep(x.reply);toast(x.poll?"Sondajul nu s-a trimis.":"Mesajul nu s-a trimis.",true);
   });
 }
 var F={},S=$("chS");
@@ -1869,18 +1892,19 @@ function ask(m){
   });
 }
 function showCtx(m,x,y){
-  ctx.innerHTML=(m.text?'<button type="button" data-a="copy">Copiază textul</button>':'')+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');if(!ctx.innerHTML)return;
+  ctx.innerHTML='<button type="button" data-a="reply">'+REPLY+'Răspunde</button>'+(m.text?'<button type="button" data-a="copy">Copiază textul</button>':'')+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');if(!ctx.innerHTML)return;
   ctx.onclick=function(e){
     var b=e.target.closest("button");if(!b)return;hideCtx();
-    if(b.dataset.a==="del")ask(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
+    if(b.dataset.a==="del")ask(m);else if(b.dataset.a==="reply")startReply(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
   };
-  ctx.style.left=Math.max(8,Math.min(x,innerWidth-210))+"px";ctx.style.top=Math.max(8,Math.min(y,innerHeight-110))+"px";
+  ctx.style.left=Math.max(8,Math.min(x,innerWidth-210))+"px";ctx.style.top=Math.max(8,Math.min(y,innerHeight-160))+"px";
   ctx.classList.add("on");
 }
 box.addEventListener("contextmenu",function(e){
   var b=e.target.closest(".bw");if(!b)return;e.preventDefault();showCtx(get(b),e.clientX,e.clientY);
 });
 box.addEventListener("click",function(e){var d=e.target.closest(".del");if(d)ask(get(d))});
+box.addEventListener("click",function(e){var r=e.target.closest(".rep");if(r){startReply(get(r));return}var q=e.target.closest(".rq");if(q)jump(q.dataset.r)});
 box.addEventListener("pointerover",function(e){var el=e.target.closest(".msg");if(el)el.classList.toggle("can",can(get(el)))});
 function shift(e){ch.classList.toggle("sh",e.shiftKey)}
 ["keydown","keyup","mousemove"].forEach(function(t){document.addEventListener(t,shift)});
@@ -1893,13 +1917,37 @@ box.addEventListener("pointerdown",function(e){
 document.addEventListener("pointerdown",function(e){if(!ctx.contains(e.target))hideCtx()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hideCtx()});
 box.addEventListener("scroll",hideCtx);$("tabs").addEventListener("click",hideCtx);
+/* ===== raspuns la mesaj ===== */
+var rep=null;
+function rqHTML(m){var r=m.reply;if(!r)return"";return'<div class="rq" data-r="'+esc(r.id)+'" role="button" title="Vezi mesajul"><b>'+esc(r.name)+'</b><span>'+esc(r.text||"Poză")+'</span></div>'}
+function setRep(r){
+  rep={id:r.id,name:r.name,text:String(r.text||"").slice(0,120)};
+  $("chRi").innerHTML='<div class="rbar">'+REPLY+'<span><b>Răspunzi lui '+esc(rep.name)+'</b><small>'+esc(rep.text||"Poză")+'</small></span><button type="button" class="rbx" aria-label="Anulează răspunsul">✕</button></div>';
+  $("chRp").classList.add("on");
+}
+function clearRep(){rep=null;$("chRp").classList.remove("on");setTimeout(function(){if(!rep)$("chRi").innerHTML=""},450)}
+function startReply(m){
+  if(!m||!ME||!window.chatSend)return;
+  setRep({id:m.id,name:m.name,text:m.poll?m.poll.q:m.text});
+  $("chT").focus({preventScroll:true});
+}
+function jump(id){
+  var m=box.querySelector('[data-id="'+CSS.escape(id)+'"]');
+  if(!m){toast("Mesajul inițial nu mai este disponibil.",true);return}
+  m.scrollIntoView({block:"center",behavior:"smooth"});
+  m.style.animation="none";m.classList.remove("hit");void m.offsetWidth;m.classList.add("hit");
+}
+$("chRi").addEventListener("click",function(e){if(e.target.closest(".rbx"))clearRep()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&rep&&document.activeElement===$("chT")&&!(pmEl&&pmEl.classList.contains("on")))clearRep();
+});
 /* ===== + meniu, poze, sondaje ===== */
 var att=null,attBusy=false,attTok=0,CHKP='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function imgStyle(m){var w=+m.w,h=+m.h;if(!(w>0&&h>0))return"";var s=Math.min(1,420/w,380/h);return' style="width:'+Math.round(w*s)+'px;aspect-ratio:'+w+'/'+h+'"'}
 function bubHTML(m){
   if(m.poll)return'<div class="bub pollb'+(m.poll.multi?' multi':'')+'">'+pollHTML(m)+'</div>';
-  if(m.img)return'<div class="bub imgb"><img class="cimg" src="'+m.img+'" alt="Poză"'+imgStyle(m)+' draggable="false">'+(m.text?'<div class="cap">'+esc(m.text)+'</div>':'')+'</div>';
-  return'<div class="bub">'+esc(m.text)+'</div>';
+  if(m.img)return'<div class="bub imgb">'+rqHTML(m)+'<img class="cimg" src="'+m.img+'" alt="Poză"'+imgStyle(m)+' draggable="false">'+(m.text?'<div class="cap">'+esc(m.text)+'</div>':'')+'</div>';
+  return'<div class="bub">'+rqHTML(m)+esc(m.text)+'</div>';
 }
 function tally(m){
   var cnt=m.poll.o.map(function(){return 0}),voters=0,v=m.votes||{},mine=v[window.chatUid?window.chatUid():""]||[];
@@ -2066,7 +2114,7 @@ $("chF").onsubmit=function(e){
   if(!window.chatSend||!ME)return;
   if(attBusy)return;
   if(!t&&!att)return;
-  i.value="";var x=att;if(x)clearAtt();send(t,x||{});
+  i.value="";var x=att,y=x?{img:x.img,w:x.w,h:x.h}:{};if(x)clearAtt();if(rep){y.reply={id:rep.id,name:rep.name,text:rep.text};clearRep()}send(t,y);
 };
 $("tabs").addEventListener("click",function(e){if(e.target.closest('[data-tab="chat"]')){[].forEach.call(box.querySelectorAll(".msg"),function(x){x.style.animation=""});requestAnimationFrame(down)}});
 })();
@@ -2317,12 +2365,13 @@ async function start() {
           const img = typeof d.img === "string" && /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(d.img) ? d.img : "";
           const poll = d.poll && typeof d.poll.q === "string" && Array.isArray(d.poll.o) && d.poll.o.length >= 2
             ? {q:d.poll.q.slice(0,140),o:d.poll.o.slice(0,10).map(x => String(x).slice(0,80)),multi:d.poll.multi === true} : null;
+          const reply = d.reply && typeof d.reply.id === "string" && d.reply.id ? {id:d.reply.id.slice(0,64),name:String(d.reply.name ?? "").slice(0,60),text:String(d.reply.text ?? "").slice(0,120)} : null;
           const votes = {};
           if (poll && d.votes && typeof d.votes === "object") Object.keys(d.votes).forEach(k => {
             const a = d.votes[k];
             if (Array.isArray(a)) votes[k] = [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < poll.o.length))].slice(0, poll.multi ? 10 : 1);
           });
-          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text ?? ""),t:d.t?.toMillis() ?? Date.now(),img,w:Number(d.w) || 0,h:Number(d.h) || 0,poll,votes};
+          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text ?? ""),t:d.t?.toMillis() ?? Date.now(),img,w:Number(d.w) || 0,h:Number(d.h) || 0,poll,votes,reply};
         }).reverse());
       }, () => toast("Chatul nu s-a încărcat. Verifică regulile Firestore.",true)));
       stopListeners.push(api.onSnapshot(failures, snapshot => {
@@ -2356,6 +2405,7 @@ window.chatSend = async (text,id,extra) => {
   const data = {uid:auth.currentUser.uid,name:ME.dn || "Membru",role:ME.r,text:text.slice(0,1000),t:api.serverTimestamp()};
   if (extra && extra.img) { data.img = extra.img; data.w = extra.w | 0; data.h = extra.h | 0; }
   if (extra && extra.poll) { data.poll = {q:String(extra.poll.q).slice(0,140),o:extra.poll.o.slice(0,10).map(x => String(x).slice(0,80)),multi:extra.poll.multi === true}; data.votes = {}; }
+  if (extra && extra.reply && extra.reply.id) data.reply = {id:String(extra.reply.id).slice(0,64),name:String(extra.reply.name || "").slice(0,60),text:String(extra.reply.text || "").slice(0,120)};
   await api.setDoc(api.doc(store,"chatMessages",id),data);
 };
 window.chatUid = () => auth?.currentUser?.uid || "";
