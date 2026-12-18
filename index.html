@@ -1080,6 +1080,19 @@ html.locked .emp{display:none}
 .emo:hover{background:rgba(255,255,255,.13);transform:scale(1.18)}
 .emo:active{transform:scale(.9)}
 @media(max-width:420px){.emg{grid-template-columns:repeat(7,1fr)}}
+/* ===== chat: reactii ===== */
+.rx{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;margin-top:-1px}
+.rx:empty{display:none}
+.msg.me .rx{justify-content:flex-end}
+.rx .rxc{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:none;cursor:pointer;transition:transform .3s var(--spring),background .2s,border-color .2s}
+.rx .rxc.nw{animation:rxIn .45s var(--spring) both}
+.rx .rxc i{font-style:normal;font-size:15px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.rx .rxc b{font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.rx .rxc:hover{transform:scale(1.08);background:rgba(255,255,255,.15);box-shadow:none}
+.rx .rxc:active{transform:scale(.94)}
+.rx .rxc.on{background:rgba(52,179,116,.26);border-color:rgba(123,224,168,.65)}
+.rx .rxc.on b{color:#7be0a8}
+@keyframes rxIn{from{opacity:0;transform:scale(.4) translateY(6px)}}
 .ni.mn{cursor:pointer;background:rgba(255,196,87,.09)}
 .ni.mn:hover{background:rgba(255,196,87,.17)}
 .ni.mn .nav{background:rgba(255,196,87,.18);color:#ffc457;border-color:rgba(255,196,87,.4)}
@@ -1838,10 +1851,11 @@ function paint(){
     if(!e){
       e=document.createElement("div");e.className="msg"+(m.mine?" me":"");e.dataset.id=m.id;
       e.style.setProperty("--i",Math.max(0,12-(list.length-i)));
-      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw">'+bubHTML(m)+'<button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button><button type="button" class="rep" aria-label="Răspunde">'+REPLY+'</button></div><time>'+when(m.t)+'</time>';
+      e.innerHTML='<div class="mh2"><img alt="'+esc(m.role)+'" src="'+(m.role==="Administrator"?AV_ADMIN:AV_MOD)+'"><b>'+esc(m.name)+'</b></div><div class="bw">'+bubHTML(m)+'<button type="button" class="del" aria-label="Șterge mesajul">'+TRASH+'</button><button type="button" class="rep" aria-label="Răspunde">'+REPLY+'</button></div><div class="rx"></div><time>'+when(m.t)+'</time>';
       box.insertBefore(e,next);
     }
     if(m.poll&&have[m.id])updPoll(e,m);
+    updReacts(e,m);
     next=e;
   }
   all=list;
@@ -1944,12 +1958,12 @@ function ask(m){
   });
 }
 function showCtx(m,x,y){
-  ctx.innerHTML='<button type="button" data-a="reply">'+REPLY+'Răspunde</button>'+(m.text?'<button type="button" data-a="copy">Copiază textul</button>':'')+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');if(!ctx.innerHTML)return;
+  ctx.innerHTML='<button type="button" data-a="reply">'+REPLY+'Răspunde</button><button type="button" data-a="react">'+SMILE+'Reacționează</button>'+(m.text?'<button type="button" data-a="copy">Copiază textul</button>':'')+(can(m)?'<button type="button" data-a="del" class="red">'+TRASH+'Șterge mesajul</button>':'');if(!ctx.innerHTML)return;
   ctx.onclick=function(e){
     var b=e.target.closest("button");if(!b)return;hideCtx();
-    if(b.dataset.a==="del")ask(m);else if(b.dataset.a==="reply")startReply(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
+    if(b.dataset.a==="del")ask(m);else if(b.dataset.a==="reply")startReply(m);else if(b.dataset.a==="react")startReact(m);else navigator.clipboard.writeText(m.text).then(function(){toast("Text copiat.")});
   };
-  ctx.style.left=Math.max(8,Math.min(x,innerWidth-210))+"px";ctx.style.top=Math.max(8,Math.min(y,innerHeight-160))+"px";
+  ctx.style.left=Math.max(8,Math.min(x,innerWidth-210))+"px";ctx.style.top=Math.max(8,Math.min(y,innerHeight-190))+"px";
   ctx.classList.add("on");
 }
 box.addEventListener("contextmenu",function(e){
@@ -2107,6 +2121,7 @@ var EMO=[["Fețe și emoții","😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃
 var emB=$("emB"),emP=document.createElement("div"),emBuilt=false,emCtx=null,emBase=0,emTofu=0;
 emP.className="fpop emp";emP.id="emP";emP.hidden=true;emP.setAttribute("role","dialog");emP.setAttribute("aria-label","Emoji");
 emP.innerHTML='<div class="emt" id="emT"></div><div class="ems" id="emS"></div>';document.body.appendChild(emP);
+var emMode=null;
 function emInit(){
   try{emCtx=document.createElement("canvas").getContext("2d");
     emCtx.font="32px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
@@ -2137,16 +2152,24 @@ function emSpy(){
   if(cur===null){var f=$("emS").querySelector(".emc:not([hidden])");cur=f&&f.dataset.c}
   [].forEach.call($("emT").querySelectorAll(".emtab"),function(t){t.classList.toggle("on",t.dataset.c===cur)})}
 function emPlace(){
-  var r=emB.getBoundingClientRect(),w=emP.offsetWidth;
+  var w=emP.offsetWidth,h=emP.offsetHeight;
+  if(emMode&&emMode.el&&document.body.contains(emMode.el)){
+    var q=emMode.el.getBoundingClientRect(),mine=!!emMode.el.closest(".msg.me"),left=mine?q.right-w:q.left,top=q.top-h-8;
+    if(top<10){top=q.bottom+8;if(top+h>innerHeight-10)top=Math.max(10,innerHeight-h-10)}
+    emP.style.left=Math.max(10,Math.min(left,innerWidth-w-10))+"px";
+    emP.style.top=top+"px";emP.style.bottom="auto";return}
+  var r=emB.getBoundingClientRect();
   emP.style.left=Math.max(10,Math.min(r.right-w,innerWidth-w-10))+"px";
   emP.style.bottom=(innerHeight-r.top+12)+"px";emP.style.top="auto"}
-function emOpen(){
+function emOpen(mode){
   if(!ME)return;if(!emBuilt)emBuild();
+  emMode=mode||null;
   emRecent();emP.hidden=false;emPlace();$("emS").scrollTop=0;emSpy();
-  emB.setAttribute("aria-expanded","true");emB.classList.add("on")}
+  emB.setAttribute("aria-expanded",emMode?"false":"true");emB.classList.toggle("on",!emMode)}
 function emClose(){
-  if(emP.hidden)return;emP.hidden=true;emB.setAttribute("aria-expanded","false");emB.classList.remove("on")}
+  if(emP.hidden)return;emP.hidden=true;emMode=null;emB.setAttribute("aria-expanded","false");emB.classList.remove("on")}
 function emPick(e){
+  if(emMode){var rid=emMode.id;emSave(e);emClose();toggleReact(rid,e);return}
   var i=$("chT"),v=i.value;
   if(v.length+e.length>1000){toast("Mesajul a atins limita de caractere.",true);return}
   var a=i.selectionStart==null?v.length:i.selectionStart,b=i.selectionEnd==null?a:i.selectionEnd;
@@ -2154,7 +2177,8 @@ function emPick(e){
   i.focus({preventScroll:true});i.setSelectionRange(p,p);
   i.dispatchEvent(new Event("input",{bubbles:true}));
   emSave(e)}
-emB.addEventListener("click",function(){emP.hidden?emOpen():emClose()});
+emB.addEventListener("click",function(){if(!emP.hidden&&!emMode)emClose();else emOpen()});
+box.addEventListener("scroll",function(){if(emMode)emClose()});
 emP.addEventListener("mousedown",function(e){e.preventDefault()});
 emP.addEventListener("click",function(e){
   var x=e.target.closest(".emo");if(x){emPick(x.textContent);return}
@@ -2166,6 +2190,38 @@ document.addEventListener("pointerdown",function(e){if(!emP.hidden&&!e.target.cl
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!emP.hidden){e.stopPropagation();emClose()}},true);
 window.addEventListener("resize",function(){if(!emP.hidden)emPlace()});
 $("tabs").addEventListener("click",emClose);
+/* ===== reactii emoji la mesaje ===== */
+var SMILE='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/></svg>';
+function rxData(m){
+  var rx=m.reacts||{},map={};
+  Object.keys(rx).forEach(function(u){(rx[u]||[]).forEach(function(em){(map[em]||(map[em]=[])).push(u)})});
+  var list=Object.keys(map).map(function(em){return{e:em,u:map[em].sort()}});
+  list.sort(function(a,b){return b.u.length-a.u.length||(a.e<b.e?-1:a.e>b.e?1:0)});
+  return list}
+function updReacts(e,m){
+  var c=e.querySelector(".rx");if(!c)return;
+  var list=rxData(m),sig=JSON.stringify(list.map(function(x){return[x.e,x.u]}));
+  if(e._rx===sig)return;
+  var first=e._rx===undefined,prev=e._rxe||{},me=window.chatUid();e._rx=sig;e._rxe={};
+  c.innerHTML=list.map(function(x){
+    e._rxe[x.e]=1;
+    var names=x.u.map(function(u){if(u===me)return"Tu";var a=acc().filter(function(a){return a.id===u})[0];return a?a.dn:"Membru"}).join(", ");
+    return'<button type="button" class="rxc'+(x.u.indexOf(me)>-1?' on':'')+(!first&&!prev[x.e]?' nw':'')+'" data-e="'+esc(x.e)+'" title="'+esc(names)+'"><i>'+esc(x.e)+'</i><b>'+x.u.length+'</b></button>'}).join("")}
+function toggleReact(id,em){
+  var m=msgById(id),el=box.querySelector('[data-id="'+CSS.escape(id)+'"]');
+  if(!m||!el||!ME||!window.chatReact)return;
+  if(pend[id]){toast("Mesajul se trimite încă…");return}
+  var uid=window.chatUid(),rx=m.reacts||(m.reacts={}),prev=(rx[uid]||[]).slice(),k=prev.indexOf(em),nx;
+  if(k>-1)nx=prev.filter(function(x){return x!==em});
+  else{if(prev.length>=10){toast("Poți pune maxim 10 reacții pe un mesaj.",true);return}nx=prev.concat(em)}
+  rx[uid]=nx;updReacts(el,m);
+  window.chatReact(id,nx).catch(function(){rx[uid]=prev;updReacts(el,m);toast("Reacția nu s-a trimis.",true)})}
+function startReact(m){
+  if(!m||!ME||!window.chatReact)return;
+  if(pend[m.id]){toast("Mesajul se trimite încă…");return}
+  var el=box.querySelector('[data-id="'+CSS.escape(m.id)+'"] .bw');if(!el)return;
+  emOpen({id:m.id,el:el})}
+box.addEventListener("click",function(e){var x=e.target.closest(".rxc");if(x)toggleReact(x.closest(".msg").dataset.id,x.dataset.e)});
 /* ===== + meniu, poze, sondaje ===== */
 var att=null,attBusy=false,attTok=0,CHKP='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function imgStyle(m){var w=+m.w,h=+m.h;if(!(w>0&&h>0))return"";var s=Math.min(1,420/w,380/h);return' style="width:'+Math.round(w*s)+'px;aspect-ratio:'+w+'/'+h+'"'}
@@ -2589,13 +2645,18 @@ async function start() {
           const poll = d.poll && typeof d.poll.q === "string" && Array.isArray(d.poll.o) && d.poll.o.length >= 2
             ? {q:d.poll.q.slice(0,140),o:d.poll.o.slice(0,10).map(x => String(x).slice(0,80)),multi:d.poll.multi === true} : null;
           const reply = d.reply && typeof d.reply.id === "string" && d.reply.id ? {id:d.reply.id.slice(0,64),name:String(d.reply.name ?? "").slice(0,60),text:String(d.reply.text ?? "").slice(0,120)} : null;
+          const reacts = {};
+          if (d.reacts && typeof d.reacts === "object") Object.keys(d.reacts).forEach(k => {
+            const a = d.reacts[k];
+            if (Array.isArray(a)) { const l = [...new Set(a.filter(x => typeof x === "string" && x.length > 0 && x.length <= 32))].slice(0,10); if (l.length) reacts[k] = l; }
+          });
           const tags = Array.isArray(d.tags) ? d.tags.filter(x => typeof x === "string" && x.length > 0 && x.length <= 80).slice(0,20) : [];
           const votes = {};
           if (poll && d.votes && typeof d.votes === "object") Object.keys(d.votes).forEach(k => {
             const a = d.votes[k];
             if (Array.isArray(a)) votes[k] = [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < poll.o.length))].slice(0, poll.multi ? 10 : 1);
           });
-          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text ?? ""),t:d.t?.toMillis() ?? Date.now(),img,w:Number(d.w) || 0,h:Number(d.h) || 0,poll,votes,reply,tags};
+          return {id:entry.id,mine:d.uid === user.uid,name:String(d.name),role:d.role,text:String(d.text ?? ""),t:d.t?.toMillis() ?? Date.now(),img,w:Number(d.w) || 0,h:Number(d.h) || 0,poll,votes,reply,tags,reacts};
         }).reverse());
       }, () => toast("Chatul nu s-a încărcat. Verifică regulile Firestore.",true)));
       stopListeners.push(api.onSnapshot(failures, snapshot => {
@@ -2634,6 +2695,10 @@ window.chatSend = async (text,id,extra) => {
   await api.setDoc(api.doc(store,"chatMessages",id),data);
 };
 window.chatUid = () => auth?.currentUser?.uid || "";
+window.chatReact = async (id,list) => {
+  if (!ready || !ME) throw new Error("locked");
+  await api.updateDoc(api.doc(store,"chatMessages",id),new api.FieldPath("reacts",auth.currentUser.uid),list);
+};
 window.chatVote = async (id,choice) => {
   if (!ready || !ME) throw new Error("locked");
   await api.updateDoc(api.doc(store,"chatMessages",id),new api.FieldPath("votes",auth.currentUser.uid),choice);
