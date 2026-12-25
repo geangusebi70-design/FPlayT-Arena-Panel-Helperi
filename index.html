@@ -2834,6 +2834,8 @@ function playIntro(done){
   if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);
   upd();
 })();
+/* click dreapta: nu deschide meniul browserului (lipirea rămâne în câmpurile de text) */
+addEventListener('contextmenu',e=>{if(!e.target.closest?.('input,textarea,[contenteditable="true"]'))e.preventDefault()});
 </script>
 </body>
 </html>
